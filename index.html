@@ -1,0 +1,3338 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BCM 64 WORKSHOP | Spesialis Tune Up, Bore Up, Setting Balap & Repaint Motor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .font-display {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.04em;
+    }
+    .hero-grid {
+      background-image: radial-gradient(rgba(37, 99, 235, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .soft-img-motion {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+      will-change: transform;
+    }
+    .group:hover .soft-img-motion,
+    .soft-img-motion:hover {
+      transform: scale(1.045) translateY(-2px);
+      filter: brightness(1.05);
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2563eb;
+    }
+
+    /* Tema Terang (Light Mode) ber-kontras tinggi dengan aksen Cobalt Blue */
+    body.theme-light {
+      background-color: #f4f7fb !important;
+      color: #0f172a !important;
+    }
+    body.theme-light ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    body.theme-light ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+    }
+    body.theme-light .hero-grid {
+      background-image: radial-gradient(rgba(37, 99, 235, 0.12) 1px, transparent 1px);
+    }
+    body.theme-light .bg-zinc-950,
+    body.theme-light .bg-zinc-950\/95,
+    body.theme-light .bg-zinc-950\/90,
+    body.theme-light .bg-zinc-950\/80 {
+      background-color: #f4f7fb !important;
+    }
+    body.theme-light .bg-zinc-900,
+    body.theme-light .bg-zinc-900\/80,
+    body.theme-light .bg-zinc-900\/70,
+    body.theme-light .bg-zinc-900\/60,
+    body.theme-light .bg-zinc-900\/50 {
+      background-color: #ffffff !important;
+      box-shadow: 0 6px 22px -6px rgba(15, 23, 42, 0.07);
+    }
+    body.theme-light .bg-zinc-800,
+    body.theme-light .bg-zinc-800\/80 {
+      background-color: #e8eef6 !important;
+    }
+    body.theme-light .hover\:bg-zinc-800:hover,
+    body.theme-light .hover\:bg-zinc-700:hover {
+      background-color: #dce6f3 !important;
+    }
+    body.theme-light .border-zinc-800,
+    body.theme-light .border-zinc-800\/80,
+    body.theme-light .border-zinc-700 {
+      border-color: #cbd5e1 !important;
+    }
+    body.theme-light .text-white {
+      color: #0f172a !important;
+    }
+    body.theme-light .text-zinc-100,
+    body.theme-light .text-zinc-200,
+    body.theme-light .text-zinc-300 {
+      color: #1e293b !important;
+    }
+    body.theme-light .text-zinc-400 {
+      color: #475569 !important;
+    }
+    body.theme-light .text-zinc-500 {
+      color: #64748b !important;
+    }
+    body.theme-light .text-blue-400 {
+      color: #1d4ed8 !important;
+    }
+    body.theme-light .text-sky-400 {
+      color: #0369a1 !important;
+    }
+    body.theme-light .bg-blue-600,
+    body.theme-light .bg-blue-600 *,
+    body.theme-light .bg-emerald-600,
+    body.theme-light .bg-emerald-600 *,
+    body.theme-light .bg-red-600,
+    body.theme-light .bg-red-600 * {
+      color: #ffffff !important;
+    }
+    body.theme-light .banner-overlay-card,
+    body.theme-light .banner-overlay-card h2,
+    body.theme-light .banner-overlay-card span {
+      color: #ffffff !important;
+    }
+    body.theme-light .banner-overlay-card p {
+      color: #e2e8f0 !important;
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- TOAST & CONFIRM MODAL -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <div id="confirmModal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center gap-3 text-amber-400 mb-3">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+        <h3 class="font-bold text-lg text-white" id="confirmTitle">Konfirmasi Tindakan</h3>
+      </div>
+      <p class="text-sm text-zinc-300 mb-6" id="confirmMessage">Apakah Anda yakin?</p>
+      <div class="flex justify-end gap-3">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-sm font-medium transition">Batal</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- HALAMAN PENGUNJUNG (PUBLIC VIEW)                                      -->
+  <!-- ===================================================================== -->
+  <div id="publicView" class="min-h-screen flex flex-col">
+
+    <!-- Top Promo Bar -->
+    <div id="topPromoBar" class="hidden bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+        <span class="bg-white/20 text-white px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider">Promo</span>
+        <span id="topPromoText">Diskon Tune Up & Setting ECU!</span>
+        <a href="#booking" class="underline font-bold hover:text-blue-100 ml-1">Booking Sekarang &rarr;</a>
+      </div>
+    </div>
+
+    <!-- Navbar Header -->
+    <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+        <!-- Brand Logo & Nama Bengkel -->
+        <a href="#beranda" class="flex items-center gap-3 group min-w-0">
+          <div id="navLogoWrapper" class="h-10 sm:h-12 w-auto max-w-[8.5rem] rounded-xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center overflow-hidden shrink-0 px-1.5 py-1">
+            <i data-lucide="wrench" class="w-5 h-5 text-blue-400"></i>
+          </div>
+          <div class="min-w-0">
+            <span id="navBrandName" class="font-display text-xl sm:text-2xl tracking-wider text-white block leading-none truncate">BCM 64 WORKSHOP</span>
+            <span id="navBrandTagline" class="text-[10px] sm:text-[11px] text-blue-400 font-semibold tracking-widest uppercase block truncate mt-0.5">TUNE UP • BORE UP • SETTING BALAP • REPAINT</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-5 text-xs xl:text-sm font-medium text-zinc-300">
+          <a href="#beranda" class="hover:text-blue-400 transition">Beranda</a>
+          <a href="#profil" class="hover:text-blue-400 transition">Profil</a>
+          <a href="#layanan" class="hover:text-blue-400 transition">Layanan</a>
+          <a href="#mekanik" class="hover:text-blue-400 transition">Mekanik</a>
+          <a href="#galeri" class="hover:text-blue-400 transition">Galeri SPK</a>
+          <a href="#diskusi" class="hover:text-blue-400 transition">Diskusi</a>
+          <a href="#testimoni" class="hover:text-blue-400 transition">Ulasan</a>
+          <a href="#lokasi" class="hover:text-blue-400 transition">Lokasi</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="toggleThemeMode()" title="Ganti Tema Terang / Gelap" class="theme-toggle-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 text-xs font-semibold transition">
+            <i data-lucide="sun" class="w-4 h-4 text-amber-400"></i>
+            <span class="hidden xl:inline theme-toggle-label">Terang</span>
+          </button>
+          <a id="headerWaBtn" href="https://wa.me/6282325445743" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 text-emerald-400 text-xs font-semibold transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>WhatsApp</span>
+          </a>
+          <a href="#booking" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-blue-600/25 transition">
+            <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+            <span>Booking SPK</span>
+          </a>
+          <button type="button" onclick="switchToAdmin()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 text-xs font-semibold transition" title="Masuk Panel Admin">
+            <i data-lucide="lock" class="w-3.5 h-3.5 text-blue-400"></i>
+            <span>Admin</span>
+          </button>
+          <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300" aria-label="Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden lg:hidden bg-zinc-900 border-b border-zinc-800 px-4 py-4 space-y-2 text-sm">
+        <a href="#beranda" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-zinc-800">Beranda</a>
+        <a href="#profil" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-zinc-800">Profil Bengkel</a>
+        <a href="#layanan" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-zinc-800">Layanan & Harga</a>
+        <a href="#mekanik" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-zinc-800">Tim Mekanik</a>
+        <a href="#galeri" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-zinc-800">Galeri Hasil SPK</a>
+        <a href="#diskusi" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-zinc-800">Konsultasi & Diskusi</a>
+        <a href="#testimoni" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-zinc-800">Ulasan Pelanggan</a>
+        <a href="#lokasi" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-zinc-800">Lokasi Workshop</a>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="beranda" class="relative hero-grid pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-zinc-800/80 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+              <span id="heroBadgeText">Bengkel Spesialis Sepeda Motor Harian, Modifikasi & Balap</span>
+            </div>
+            <h1 id="heroTitleText" class="font-display text-5xl sm:text-6xl lg:text-7xl text-white leading-[0.95]">
+              UPGRADE PERFORMA MOTOR BERSAMA BCM 64 WORKSHOP
+            </h1>
+            <p id="heroSubtitleText" class="text-zinc-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+              Spesialis Tune Up, Bore Up & Stroke Up mesin, Setting Balap / ECU Remap, Modifikasi CB, Trail & kaki-kaki, hingga Pengecatan (Repaint) full body & velg dengan standar presisi dan estimasi biaya transparan.
+            </p>
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="#booking" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm sm:text-base shadow-xl shadow-blue-600/25 transition">
+                <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                <span id="heroPrimaryBtnText">Booking Servis / SPK Motor</span>
+              </a>
+              <a id="heroWaBtn" href="https://wa.me/6282325445743" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-white font-semibold text-sm sm:text-base transition">
+                <i data-lucide="message-circle" class="w-5 h-5 text-emerald-400"></i>
+                <span id="heroSecondaryBtnText">Konsultasi Mekanik via WA</span>
+              </a>
+            </div>
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-zinc-800/80 max-w-lg">
+              <div>
+                <span id="heroStat1Val" class="font-display text-3xl text-white block">500+</span>
+                <span id="heroStat1Lbl" class="text-xs text-zinc-400">Unit Motor Dikerjakan</span>
+              </div>
+              <div>
+                <span id="heroStat2Val" class="font-display text-3xl text-blue-400 block">100%</span>
+                <span id="heroStat2Lbl" class="text-xs text-zinc-400">Transparansi SPK & Foto</span>
+              </div>
+              <div>
+                <span id="heroStat3Val" class="font-display text-3xl text-white block">Garansi</span>
+                <span id="heroStat3Lbl" class="text-xs text-zinc-400">Setting & Hasil Cat</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multi-Banner Slider Card -->
+          <div class="lg:col-span-5">
+            <div id="heroBannerContainer" class="relative rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl group">
+              <div class="aspect-[4/3] w-full bg-zinc-950 relative overflow-hidden flex items-center justify-center">
+                <img id="heroBannerImg" src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1000&q=80" alt="Promo BCM 64 Workshop" class="w-full h-full object-contain soft-img-motion">
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/35 to-transparent pointer-events-none"></div>
+
+                <!-- Tombol Geser Slider -->
+                <button id="bannerPrevBtn" type="button" onclick="prevHeroBanner()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-zinc-950/75 hover:bg-blue-600 text-white border border-white/15 flex items-center justify-center transition">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <button id="bannerNextBtn" type="button" onclick="nextHeroBanner()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-zinc-950/75 hover:bg-blue-600 text-white border border-white/15 flex items-center justify-center transition">
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="banner-overlay-card absolute bottom-0 inset-x-0 p-6 space-y-2 z-10">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-block px-3 py-1 rounded-full bg-blue-600 text-white text-[11px] font-bold uppercase tracking-wider">Promo Aktif</span>
+                  <div id="bannerSliderDots" class="flex items-center gap-1.5"></div>
+                </div>
+                <h2 id="heroBannerTitle" class="font-display text-3xl text-white">PROMO TUNE UP & SETTING CVT / ECU</h2>
+                <p id="heroBannerDesc" class="text-xs sm:text-sm text-zinc-200">Gratis Injektor Cleaner + Cek Kompresi untuk Booking SPK Online Minggu Ini!</p>
+                <a href="#booking" class="inline-flex items-center gap-1 text-sky-300 hover:text-sky-200 text-xs font-bold pt-1">
+                  <span>Klaim Promo di Form Booking SPK</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFIL BENGKEL -->
+    <section id="profil" class="py-16 sm:py-24 border-b border-zinc-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 relative group">
+            <div class="rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900 p-3 flex items-center justify-center min-h-[260px] max-h-[380px]">
+              <img id="aboutSectionImg" src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=900&q=80" alt="Workshop BCM 64" class="max-w-full max-h-[340px] w-auto h-auto object-contain rounded-2xl soft-img-motion">
+            </div>
+            <div class="hidden sm:flex items-center gap-3 bg-zinc-900 border border-zinc-800 rounded-2xl p-4 absolute -bottom-5 -right-4 shadow-xl">
+              <div class="w-11 h-11 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center">
+                <i data-lucide="gauge" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p id="aboutBadgeTitle" class="font-bold text-sm text-white">Presisi Mesin & Finishing</p>
+                <p id="aboutBadgeSubtitle" class="text-xs text-zinc-400">Dokumentasi SPK & Foto Real-time</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <span class="text-blue-400 font-bold text-xs uppercase tracking-widest">Tentang Bengkel Kami</span>
+              <h2 id="aboutSectionHeading" class="font-display text-4xl sm:text-5xl text-white mt-1">PROFIL BCM 64 WORKSHOP</h2>
+            </div>
+            <p id="aboutText" class="text-zinc-300 leading-relaxed text-sm sm:text-base">
+              BCM 64 Workshop adalah bengkel sepeda motor yang melayani perawatan harian (Tune Up), modifikasi kaki-kaki, modifikasi CB, Trail, dll., upgrade kapasitas mesin (Bore Up / Stroke Up), setting balap, hingga pengecatan ulang (Repaint) body, rangka, dan velg. Setiap motor yang masuk tercatat dalam SPK digital dengan dokumentasi foto transparan.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-start gap-3">
+                <i data-lucide="wrench" class="w-5 h-5 text-blue-400 shrink-0 mt-0.5"></i>
+                <div>
+                  <h3 id="aboutFeat1Title" class="font-bold text-sm text-white">Tune Up, Bore Up & Setting Balap</h3>
+                  <p id="aboutFeat1Desc" class="text-xs text-zinc-400 mt-1">Perhitungan kompresi, noken as, AFR ECU, dan kirian CVT akurat.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-start gap-3">
+                <i data-lucide="paintbrush" class="w-5 h-5 text-blue-400 shrink-0 mt-0.5"></i>
+                <div>
+                  <h3 id="aboutFeat2Title" class="font-bold text-sm text-white">Modifikasi CB, Trail & Repaint</h3>
+                  <p id="aboutFeat2Desc" class="text-xs text-zinc-400 mt-1">Custom motor CB, Trail, kaki-kaki, serta cat oven & pernis anti gores.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYANAN & HARGA -->
+    <section id="layanan" class="py-16 sm:py-24 border-b border-zinc-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-blue-400 font-bold text-xs uppercase tracking-widest">Katalog Pekerjaan</span>
+            <h2 class="font-display text-4xl sm:text-5xl text-white mt-1">LAYANAN & ESTIMASI BIAYA</h2>
+          </div>
+          <div id="serviceCategoryFilters" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div id="publicServicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- TIM MEKANIK -->
+    <section id="mekanik" class="py-16 sm:py-24 border-b border-zinc-800/80 bg-zinc-900/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-blue-400 font-bold text-xs uppercase tracking-widest">Tim Ahli Bengkel</span>
+            <h2 class="font-display text-4xl sm:text-5xl text-white mt-1">MEKANIK BCM 64 WORKSHOP</h2>
+            <p class="text-sm text-zinc-400 mt-1">Ditangani langsung oleh mekanik berpengalaman sesuai spesialisasi mesin, modifikasi & pengecatan.</p>
+          </div>
+          <a href="#booking" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600/15 hover:bg-blue-600/25 border border-blue-500/30 text-blue-400 text-xs font-bold transition self-start">
+            <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+            <span>Booking & Pilih Layanan</span>
+          </a>
+        </div>
+        <div id="publicMechanicsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- GALERI PEKERJAAN / HASIL SPK -->
+    <section id="galeri" class="py-16 sm:py-24 border-b border-zinc-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-blue-400 font-bold text-xs uppercase tracking-widest">Dokumentasi Real Workshop</span>
+          <h2 class="font-display text-4xl sm:text-5xl text-white mt-1">GALERI PEKERJAAN & DOKUMENTASI SPK</h2>
+          <p class="text-sm text-zinc-400 mt-2 max-w-2xl">Foto hasil pengerjaan bengkel maupun dokumentasi unit motor pelanggan dari SPK yang masuk.</p>
+        </div>
+        <div id="publicGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- BOOKING / SPK & PEMBAYARAN -->
+    <section id="booking" class="py-16 sm:py-24 border-b border-zinc-800/80 bg-zinc-900/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- Form SPK -->
+          <div class="lg:col-span-7 bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+            <div class="mb-6">
+              <span class="text-blue-400 font-bold text-xs uppercase tracking-widest">Surat Perintah Kerja Digital</span>
+              <h2 class="font-display text-3xl sm:text-4xl text-white mt-1">FORM PENGAJUAN SPK / BOOKING SERVIS</h2>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1">Isi data motor dan keluhan/spesifikasi dengan lengkap. Data otomatis masuk ke Admin Bengkel.</p>
+            </div>
+
+            <form id="publicSpkForm" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Nama Lengkap Pemilik *</label>
+                  <input type="text" id="spkCustomerName" required placeholder="Contoh: Andi Pratama" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-blue-500 focus:outline-none text-sm text-white">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Nomor WhatsApp Aktif *</label>
+                  <input type="tel" id="spkCustomerPhone" required placeholder="Contoh: 081234567890" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-blue-500 focus:outline-none text-sm text-white">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Merk & Tipe Motor *</label>
+                  <input type="text" id="spkBikeModel" required placeholder="Contoh: Honda CB100 / KLX 150" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-blue-500 focus:outline-none text-sm text-white">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Nomor Polisi (Plat) *</label>
+                  <input type="text" id="spkPlateNumber" required placeholder="Contoh: G 6464 BCM" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-blue-500 focus:outline-none text-sm text-white uppercase">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Rencana Tanggal Masuk *</label>
+                  <input type="date" id="spkBookingDate" required class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-blue-500 focus:outline-none text-sm text-white">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Pilih Jenis Layanan *</label>
+                  <select id="spkServiceSelect" required class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-blue-500 focus:outline-none text-sm text-white"></select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Metode Pembayaran / DP</label>
+                  <select id="spkPaymentSelect" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-blue-500 focus:outline-none text-sm text-white"></select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Keluhan Motor / Spesifikasi Modifikasi / Part Permintaan *</label>
+                <textarea id="spkNotes" rows="3" required placeholder="Jelaskan keluhan mesin, spek bore up, warna cat yang diinginkan, atau part khusus permintaan Anda..." class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-blue-500 focus:outline-none text-sm text-white"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Upload Foto Motor / Bagian yang Dikerjakan (Opsional)</label>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3 p-3.5 rounded-xl bg-zinc-950 border border-dashed border-zinc-700">
+                  <input type="file" id="spkPhotoInput" accept="image/*" class="text-xs text-zinc-400 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-500 cursor-pointer">
+                  <span class="text-[11px] text-zinc-500">Otomatis dikompres & tampil di SPK Admin</span>
+                </div>
+                <div id="spkPhotoPreviewBox" class="hidden mt-3 relative w-32 h-24 rounded-xl overflow-hidden border border-zinc-700">
+                  <img id="spkPhotoPreviewImg" src="" alt="Preview Motor" class="w-full h-full object-contain bg-zinc-950">
+                </div>
+              </div>
+
+              <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                <button type="submit" class="flex-1 py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition flex items-center justify-center gap-2">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Kirim SPK ke Sistem Bengkel</span>
+                </button>
+                <button type="button" onclick="sendSpkToWhatsappDirect()" class="py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span>Kirim & Chat WA</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Bukti Kode SPK setelah submit -->
+            <div id="spkSuccessReceipt" class="hidden mt-6 p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">SPK Berhasil Terdaftar!</span>
+                <span id="receiptSpkCode" class="px-3 py-1 rounded-lg bg-blue-600 text-white font-bold text-xs">SPK-6400</span>
+              </div>
+              <p class="text-xs text-zinc-300">Simpan <strong>Kode SPK</strong> di atas untuk mengecek progres pengerjaan maupun menulis ulasan pelanggan.</p>
+            </div>
+          </div>
+
+          <!-- Cek Status SPK & Info Pembayaran -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 shadow-xl">
+              <div class="flex items-center gap-2.5 mb-3">
+                <div class="w-9 h-9 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center">
+                  <i data-lucide="search" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-base text-white">Cek Progres Pengerjaan SPK</h3>
+                  <p class="text-xs text-zinc-400">Masukkan Kode SPK atau Nomor HP Anda</p>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <input type="text" id="trackSpkInput" placeholder="Contoh: SPK-6401 atau 0812..." class="flex-1 px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-blue-500 focus:outline-none">
+                <button type="button" onclick="trackCustomerSpk()" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-sm font-semibold text-white transition">Cek</button>
+              </div>
+              <div id="trackSpkResult" class="mt-4 hidden"></div>
+            </div>
+
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 shadow-xl">
+              <div class="mb-4">
+                <span class="text-blue-400 font-bold text-xs uppercase tracking-widest">Pembayaran Resmi</span>
+                <h3 class="font-display text-2xl text-white mt-0.5">REKENING TRANSFER & QRIS</h3>
+                <p class="text-xs text-zinc-400 mt-1">Gunakan rekening atau QRIS resmi BCM 64 Workshop untuk pembayaran DP part maupun pelunasan servis.</p>
+              </div>
+              <div id="publicPaymentList" class="space-y-4"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUANG KONSULTASI & DISKUSI -->
+    <section id="diskusi" class="py-16 sm:py-24 border-b border-zinc-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-blue-400 font-bold text-xs uppercase tracking-widest">Tanya Jawab & Rujukan Spek</span>
+            <h2 class="font-display text-4xl sm:text-5xl text-white mt-1">RUANG KONSULTASI & DISKUSI BENGKEL</h2>
+            <p class="text-sm text-zinc-400 mt-1 max-w-2xl">Ajukan pertanyaan seputar spek mesin, bore up, tune up, atau modifikasi. Jawaban mekanik tampil di sini sebagai rujukan pengendara lain.</p>
+          </div>
+          <a id="discussionWaBtn" href="https://wa.me/6282325445743" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 text-emerald-400 text-xs font-bold transition self-start">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Chat Cepat via WhatsApp</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Form Konsultasi -->
+          <div class="lg:col-span-5 bg-zinc-900 border border-zinc-800 rounded-3xl p-6 shadow-xl">
+            <div class="flex items-center gap-2.5 mb-4">
+              <div class="w-9 h-9 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center">
+                <i data-lucide="help-circle" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-base text-white">Mulai Topik Konsultasi</h3>
+                <p class="text-xs text-zinc-400">Pertanyaan akan dijawab langsung oleh mekanik admin.</p>
+              </div>
+            </div>
+
+            <form id="publicConsultationForm" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-zinc-300 mb-1">Nama Anda *</label>
+                <input type="text" id="consultName" required placeholder="Contoh: Hendra Wijaya" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-blue-500 focus:outline-none">
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Tipe Motor *</label>
+                  <input type="text" id="consultBike" required placeholder="CB 100 / KLX / Vario" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-blue-500 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Topik</label>
+                  <select id="consultTopic" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-blue-500 focus:outline-none">
+                    <option value="Tune Up & Servis">Tune Up & Servis</option>
+                    <option value="Bore Up & Mesin">Bore Up & Mesin</option>
+                    <option value="Modifikasi CB / Trail">Modifikasi CB / Trail</option>
+                    <option value="Setting Balap / ECU">Setting Balap / ECU</option>
+                    <option value="Repaint & Kaki-kaki">Repaint & Kaki-kaki</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-zinc-300 mb-1">Pertanyaan / Keluhan Motor *</label>
+                <textarea id="consultQuestion" rows="3" required placeholder="Tulis spesifikasi motor atau pertanyaan Anda secara detail..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-blue-500 focus:outline-none"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Kirim Pertanyaan Konsultasi</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Arsip Diskusi Scrollable -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-sm uppercase tracking-wider text-zinc-300">Arsip Diskusi & Jawaban Mekanik</h3>
+              <div class="flex gap-2">
+                <button type="button" onclick="filterPublicConsultations('answered')" id="btnConsultAnswered" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-semibold transition">Sudah Dijawab</button>
+                <button type="button" onclick="filterPublicConsultations('all')" id="btnConsultAll" class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs font-semibold transition">Semua Diskusi</button>
+              </div>
+            </div>
+            <div id="publicConsultationList" class="space-y-4 max-h-[395px] overflow-y-auto pr-1.5 rounded-2xl"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ULASAN / TESTIMONI TERVERIFIKASI NOMOR SPK -->
+    <section id="testimoni" class="py-16 sm:py-24 border-b border-zinc-800/80 bg-zinc-900/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="text-blue-400 font-bold text-xs uppercase tracking-widest">Ulasan Pelanggan Terdaftar</span>
+          <h2 class="font-display text-4xl sm:text-5xl text-white mt-1">TESTIMONI PELANGGAN</h2>
+          <p class="text-sm text-zinc-400 mt-1">Tulis ulasan langsung dengan memasukkan <strong class="text-blue-400">Nomor SPK asli</strong> yang tercatat di sistem bengkel.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Form Tulis Ulasan Berbasis Nomor SPK -->
+          <div class="lg:col-span-5 bg-zinc-900 border border-zinc-800 rounded-3xl p-6 shadow-xl">
+            <div class="flex items-center gap-2.5 mb-4">
+              <div class="w-9 h-9 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center">
+                <i data-lucide="badge-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-base text-white">Tulis Ulasan Pengalaman Servis</h3>
+                <p class="text-xs text-zinc-400">Wajib menggunakan Nomor SPK valid dari admin.</p>
+              </div>
+            </div>
+
+            <form id="publicVerifiedReviewForm" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-zinc-300 mb-1">Nomor SPK Anda *</label>
+                <input type="text" id="revSpkCode" oninput="checkSpkForReview()" required placeholder="Contoh: SPK-6401" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white uppercase focus:border-blue-500 focus:outline-none">
+                <div id="revSpkStatusMsg" class="mt-1.5 text-xs text-zinc-400">Masukkan Nomor SPK untuk membuka kolom ulasan.</div>
+              </div>
+
+              <div id="revVerifiedIdentityBox" class="hidden p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 space-y-0.5">
+                <p class="font-bold text-emerald-400">SPK Terverifikasi!</p>
+                <p id="revVerifiedDetailText">-</p>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-zinc-300 mb-1">Rating Kepuasan</label>
+                <select id="revRating" disabled class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white disabled:opacity-50">
+                  <option value="5">★★★★★ (5/5 - Sangat Puas)</option>
+                  <option value="4">★★★★☆ (4/5 - Puas)</option>
+                  <option value="3">★★★☆☆ (3/5 - Cukup)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-zinc-300 mb-1">Ulasan Pengerjaan *</label>
+                <textarea id="revComment" rows="3" disabled required placeholder="Ceritakan hasil pengerjaan motor Anda di BCM 64 Workshop..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white disabled:opacity-50 focus:border-blue-500 focus:outline-none"></textarea>
+              </div>
+
+              <button type="submit" id="revSubmitBtn" disabled class="w-full py-3 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:bg-zinc-800 disabled:text-zinc-500 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                <i data-lucide="star" class="w-4 h-4"></i>
+                <span>Kirim Ulasan</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Ruang Ulasan Scrollable 2 Baris Ringkas -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-sm uppercase tracking-wider text-zinc-300">Ulasan Pelanggan Masuk</h3>
+              <span class="text-xs text-zinc-400">Scroll untuk lihat ulasan lainnya</span>
+            </div>
+            <div id="publicTestimonialsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-h-[345px] overflow-y-auto pr-1.5 rounded-2xl"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER & LOKASI WORKSHOP -->
+    <footer id="lokasi" class="bg-zinc-950 pt-16 pb-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-zinc-800">
+          <div class="lg:col-span-4 space-y-4">
+            <div class="flex items-center gap-3">
+              <div id="footerLogoWrapper" class="h-10 w-auto max-w-[8rem] rounded-xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center overflow-hidden px-1.5 py-1">
+                <i data-lucide="wrench" class="w-5 h-5 text-blue-400"></i>
+              </div>
+              <span id="footerBrandName" class="font-display text-2xl text-white">BCM 64 WORKSHOP</span>
+            </div>
+            <p id="footerAboutShort" class="text-sm text-zinc-400 leading-relaxed">
+              BCM 64 Workshop adalah bengkel sepeda motor yang melayani perawatan harian (Tune Up), modifikasi kaki-kaki, modifikasi CB, Trail, dll., upgrade kapasitas mesin (Bore Up / Stroke Up), setting balap, hingga pengecatan ulang (Repaint) body, rangka, dan velg. Setiap motor yang masuk tercatat dalam SPK digital dengan dokumentasi foto transparan.
+            </p>
+            <a id="footerWaLink" href="https://wa.me/6282325445743" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span id="footerPhoneText">WhatsApp: +62 823-2544-5743</span>
+            </a>
+          </div>
+
+          <div class="lg:col-span-4 space-y-4">
+            <h3 class="font-display text-2xl text-white">ALAMAT & JAM OPERASIONAL</h3>
+            <div class="space-y-3 text-sm text-zinc-300">
+              <div class="flex items-start gap-3">
+                <i data-lucide="map-pin" class="w-5 h-5 text-blue-400 shrink-0 mt-0.5"></i>
+                <div>
+                  <p class="font-semibold text-white">Lokasi Workshop</p>
+                  <p id="footerAddressText" class="text-zinc-400">Jl. Raya Limpung Bandar km.11 No. 08, Langsean Gumawang, Jawa Tengah, Indonesia</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <i data-lucide="clock" class="w-5 h-5 text-blue-400 shrink-0 mt-0.5"></i>
+                <div>
+                  <p class="font-semibold text-white">Jam Operasional</p>
+                  <p id="footerHoursText" class="text-zinc-400">Senin - Sabtu: 08.30 - 17.30 WIB<br>Minggu: Khusus Booking / Setting Lintasan</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4">
+            <h3 class="font-display text-2xl text-white mb-3">PETA LOKASI</h3>
+            <div id="footerMapContainer" class="rounded-2xl overflow-hidden border border-zinc-800 h-48 bg-zinc-900">
+              <iframe src="https://maps.google.com/maps?q=Langsean%20Gumawang%20Limpung%20Batang%20Jawa%20Tengah&t=&z=14&ie=UTF8&iwloc=&output=embed" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Lokasi BCM 64 Workshop"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+          <p>&copy; <span id="currentYear">2026</span> <span id="footerCopyrightName">BCM 64 WORKSHOP</span>. Sistem Informasi & SPK Digital Bengkel Motor.</p>
+          <button type="button" onclick="switchToAdmin()" class="text-zinc-400 hover:text-blue-400 transition">Panel Admin Pemilik</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- HALAMAN ADMIN / CMS PANEL (HIDDEN DEFAULT)                            -->
+  <!-- ===================================================================== -->
+  <div id="adminView" class="hidden min-h-screen bg-zinc-950 text-zinc-100">
+
+    <!-- Login Screen -->
+    <div id="adminLoginBox" class="min-h-screen flex items-center justify-center p-4 hero-grid">
+      <div class="bg-zinc-900 border border-zinc-800 rounded-3xl max-w-md w-full p-8 shadow-2xl space-y-6">
+        <div class="text-center space-y-2">
+          <div class="w-14 h-14 rounded-2xl bg-blue-600/20 border border-blue-500/40 text-blue-400 flex items-center justify-center mx-auto">
+            <i data-lucide="shield-check" class="w-8 h-8"></i>
+          </div>
+          <h1 class="font-display text-3xl text-white tracking-wide">ADMIN CMS BCM 64</h1>
+          <p class="text-xs text-zinc-400">Kelola SPK, Data Mekanik, Layanan, Galeri, Diskusi & Pengaturan Beranda.</p>
+        </div>
+
+        <form id="adminLoginForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Username Admin</label>
+            <input type="text" id="adminUsernameInput" value="admin" required class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-blue-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Password</label>
+            <input type="password" id="adminPasswordInput" value="admin123" required class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-blue-500 focus:outline-none">
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition shadow-lg shadow-blue-600/25">
+            Masuk ke Dashboard Admin
+          </button>
+        </form>
+
+        <div class="pt-4 border-t border-zinc-800 flex items-center justify-between text-xs">
+          <button type="button" onclick="switchToPublic()" class="text-zinc-400 hover:text-white flex items-center gap-1">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>Kembali ke Website</span>
+          </button>
+          <button type="button" onclick="quickDemoLogin()" class="text-blue-400 hover:underline font-semibold">Masuk Instan (Demo)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Screen (Header & Sidebar Statis Saat Scroll) -->
+    <div id="adminDashboardBox" class="hidden md:h-screen md:overflow-hidden flex flex-col">
+      <!-- Sticky Top Banner Admin -->
+      <header class="sticky top-0 z-40 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-800 px-4 sm:px-6 h-16 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-600/30">
+            <i data-lucide="settings" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display text-xl text-white leading-none">BCM 64 WORKSHOP</span>
+              <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-blue-600/15 border border-blue-500/30 text-blue-400 text-[10px] font-bold">ADMIN LIVE MONITOR</span>
+            </div>
+            <span id="adminHeaderSubtitle" class="text-[11px] text-zinc-400 block mt-0.5">Kelola SPK, Data Mekanik, Diskusi & Konten Bengkel</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Notifikasi Lonceng -->
+          <div class="relative">
+            <button type="button" onclick="toggleNotifDropdown()" class="relative p-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 transition" title="Notifikasi SPK & Konsultasi">
+              <i data-lucide="bell" class="w-4 h-4 text-blue-400"></i>
+              <span id="adminBellBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+            </button>
+
+            <div id="adminNotifDropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden z-50">
+              <div class="px-4 py-3 border-b border-zinc-800 flex items-center justify-between">
+                <span class="font-bold text-xs uppercase tracking-wider text-white">Notifikasi Masuk</span>
+                <button type="button" onclick="markAllNotifsRead()" class="text-[11px] text-blue-400 hover:underline font-semibold">Tandai Sudah Dibaca</button>
+              </div>
+              <div id="adminNotifList" class="max-h-72 overflow-y-auto divide-y divide-zinc-800"></div>
+            </div>
+          </div>
+
+          <button type="button" onclick="toggleThemeMode()" class="theme-toggle-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-200 transition">
+            <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span class="hidden sm:inline theme-toggle-label">Terang</span>
+          </button>
+
+          <button type="button" onclick="switchToPublic()" class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-200 flex items-center gap-1.5 transition">
+            <i data-lucide="external-link" class="w-3.5 h-3.5 text-blue-400"></i>
+            <span class="hidden sm:inline">Lihat Web</span>
+          </button>
+
+          <button type="button" onclick="adminLogout()" class="px-3 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-xs font-semibold text-red-400 transition">
+            Keluar
+          </button>
+        </div>
+      </header>
+
+      <div class="flex-1 flex flex-col md:flex-row min-h-0 overflow-hidden">
+        <!-- Sidebar Admin -->
+        <aside class="w-full md:w-64 bg-zinc-900/60 border-b md:border-b-0 md:border-r border-zinc-800 p-3 flex md:flex-col gap-1.5 overflow-x-auto md:overflow-y-auto shrink-0">
+          <button type="button" data-tab="spk" onclick="switchAdminTab('spk')" class="admin-tab-btn flex items-center justify-between gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-blue-600 text-white">
+            <span class="flex items-center gap-2.5"><i data-lucide="clipboard-list" class="w-4 h-4"></i> Permintaan / SPK</span>
+            <span id="badgePendingSpk" class="px-2 py-0.5 rounded-full bg-black/30 text-[11px]">0</span>
+          </button>
+          <button type="button" data-tab="consultations" onclick="switchAdminTab('consultations')" class="admin-tab-btn flex items-center justify-between gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-zinc-400 hover:bg-zinc-800/70 hover:text-white">
+            <span class="flex items-center gap-2.5"><i data-lucide="messages-square" class="w-4 h-4"></i> Konsultasi & Diskusi</span>
+            <span id="badgePendingConsult" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 text-[11px]">0</span>
+          </button>
+          <button type="button" data-tab="mechanics" onclick="switchAdminTab('mechanics')" class="admin-tab-btn flex items-center gap-2.5 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-zinc-400 hover:bg-zinc-800/70 hover:text-white">
+            <i data-lucide="users" class="w-4 h-4"></i> Data Mekanik
+          </button>
+          <button type="button" data-tab="services" onclick="switchAdminTab('services')" class="admin-tab-btn flex items-center gap-2.5 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-zinc-400 hover:bg-zinc-800/70 hover:text-white">
+            <i data-lucide="wrench" class="w-4 h-4"></i> Layanan & Harga
+          </button>
+          <button type="button" data-tab="gallery" onclick="switchAdminTab('gallery')" class="admin-tab-btn flex items-center gap-2.5 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-zinc-400 hover:bg-zinc-800/70 hover:text-white">
+            <i data-lucide="image" class="w-4 h-4"></i> Galeri Pekerjaan
+          </button>
+          <button type="button" data-tab="payments" onclick="switchAdminTab('payments')" class="admin-tab-btn flex items-center gap-2.5 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-zinc-400 hover:bg-zinc-800/70 hover:text-white">
+            <i data-lucide="credit-card" class="w-4 h-4"></i> Rekening & QRIS
+          </button>
+          <button type="button" data-tab="banners" onclick="switchAdminTab('banners')" class="admin-tab-btn flex items-center gap-2.5 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-zinc-400 hover:bg-zinc-800/70 hover:text-white">
+            <i data-lucide="megaphone" class="w-4 h-4"></i> Promo & Banner
+          </button>
+          <button type="button" data-tab="testimonials" onclick="switchAdminTab('testimonials')" class="admin-tab-btn flex items-center gap-2.5 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-zinc-400 hover:bg-zinc-800/70 hover:text-white">
+            <i data-lucide="message-square-quote" class="w-4 h-4"></i> Testimoni
+          </button>
+          <button type="button" data-tab="settings" onclick="switchAdminTab('settings')" class="admin-tab-btn flex items-center gap-2.5 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-zinc-400 hover:bg-zinc-800/70 hover:text-white">
+            <i data-lucide="sliders" class="w-4 h-4"></i> Pengaturan Beranda
+          </button>
+        </aside>
+
+        <!-- Main Scrollable Content Area -->
+        <main id="adminScrollContainer" class="flex-1 p-4 sm:p-8 overflow-y-auto min-w-0">
+
+          <!-- TAB 1: SPK & STATISTIK -->
+          <div id="tab-spk" class="admin-tab-content space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h2 class="font-display text-3xl text-white">DAFTAR SPK & BOOKING PELANGGAN</h2>
+                <p class="text-xs text-zinc-400">Kelola antrean servis, tugaskan mekanik, cetak struk termal, maupun cetak dokumen SPK PDF.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="adminSpkFilter" onchange="renderAdminSpkUI()" class="px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                  <option value="ALL">Semua Status SPK</option>
+                  <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+                  <option value="Dalam Pengerjaan">Dalam Pengerjaan</option>
+                  <option value="Finishing / Setting">Finishing / Setting</option>
+                  <option value="Selesai">Selesai</option>
+                </select>
+                <select id="reportPeriodSelect" class="px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
+                  <option value="ALL">Laporan: Semua SPK</option>
+                  <option value="TODAY">Laporan: Hari Ini</option>
+                  <option value="MONTH">Laporan: Bulan Ini</option>
+                </select>
+                <button type="button" onclick="printAdminReportPdf()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                  <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                  <span>Cetak Laporan PDF</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Kartu Statistik Dashboard -->
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+              <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
+                <span class="text-xs text-zinc-400">Total SPK Masuk</span>
+                <p id="statTotalSpk" class="font-display text-3xl text-white mt-1">0</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
+                <span class="text-xs text-amber-400">Menunggu / Proses</span>
+                <p id="statActiveSpk" class="font-display text-3xl text-amber-400 mt-1">0</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
+                <span class="text-xs text-emerald-400">Motor Selesai</span>
+                <p id="statDoneSpk" class="font-display text-3xl text-emerald-400 mt-1">0</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
+                <span class="text-xs text-sky-400">Konsultasi Masuk</span>
+                <p id="statTotalConsult" class="font-display text-3xl text-sky-400 mt-1">0</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 col-span-2 lg:col-span-1">
+                <span class="text-xs text-blue-400">Total Mekanik</span>
+                <p id="statTotalMechanics" class="font-display text-3xl text-blue-400 mt-1">0</p>
+              </div>
+            </div>
+
+            <!-- Bar Progres Statistik -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-300 mb-3">Distribusi Status Pengerjaan SPK</h3>
+                <div id="adminStatusBars" class="space-y-2.5"></div>
+              </div>
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-300 mb-3">Layanan Paling Banyak Dipesan</h3>
+                <div id="adminServiceBars" class="space-y-2.5"></div>
+              </div>
+            </div>
+
+            <div id="adminSpkList" class="space-y-4"></div>
+          </div>
+
+          <!-- TAB 2: KONSULTASI & DISKUSI -->
+          <div id="tab-consultations" class="admin-tab-content hidden space-y-6">
+            <div>
+              <h2 class="font-display text-3xl text-white">KONSULTASI & FORUM DISKUSI BENGKEL</h2>
+              <p class="text-xs text-zinc-400">Jawab pertanyaan pelanggan yang masuk dari beranda. Jawaban mekanik otomatis tampil di ruang diskusi publik.</p>
+            </div>
+            <div id="adminConsultationsList" class="space-y-4"></div>
+          </div>
+
+          <!-- TAB 3: DATA MEKANIK (CRUD) -->
+          <div id="tab-mechanics" class="admin-tab-content hidden space-y-6">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+              <h2 id="mechanicFormTitle" class="font-display text-2xl text-white mb-4">TAMBAH DATA MEKANIK BARU</h2>
+              <form id="mechanicForm" class="space-y-4">
+                <input type="hidden" id="mecId" value="">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Nama Mekanik *</label>
+                    <input type="text" id="mecName" required placeholder="Contoh: Mas Arif (Kepala Mekanik)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Spesialisasi / Keahlian *</label>
+                    <input type="text" id="mecSpecialty" required placeholder="Contoh: Bore Up, Stroke Up & Setting Balap" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Pengalaman / Jabatan</label>
+                    <input type="text" id="mecExperience" placeholder="Contoh: 8 Tahun Pengalaman • Engine Builder" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">No. HP / WhatsApp Mekanik</label>
+                    <input type="text" id="mecPhone" placeholder="Contoh: 082325445743" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Status Bertugas</label>
+                    <select id="mecStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                      <option value="Aktif Bertugas">Aktif Bertugas</option>
+                      <option value="Setting Lintasan">Setting Lintasan</option>
+                      <option value="Libur / Off">Libur / Off</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Upload Foto Mekanik</label>
+                    <input type="file" id="mecPhotoFile" accept="image/*" class="w-full text-xs text-zinc-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-zinc-800 file:text-white">
+                    <input type="hidden" id="mecPhotoData" value="">
+                  </div>
+                </div>
+
+                <div id="mecPhotoPreview" class="hidden w-28 h-24 rounded-xl overflow-hidden border border-zinc-700 bg-zinc-950 p-1">
+                  <img src="" alt="Preview Mekanik" class="w-full h-full object-contain">
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Catatan / Deskripsi Singkat Mekanik</label>
+                  <textarea id="mecBio" rows="2" placeholder="Spesialis porting polish, dial noken as, kelistrikan ECU & modifikasi CB/Trail..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"></textarea>
+                </div>
+
+                <div class="flex gap-2">
+                  <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">Simpan Data Mekanik</button>
+                  <button type="button" onclick="resetMechanicForm()" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-300">Reset Form</button>
+                </div>
+              </form>
+            </div>
+
+            <div id="adminMechanicsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+          </div>
+
+          <!-- TAB 4: LAYANAN & HARGA -->
+          <div id="tab-services" class="admin-tab-content hidden space-y-6">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+              <h2 id="serviceFormTitle" class="font-display text-2xl text-white mb-4">TAMBAH JENIS LAYANAN BARU</h2>
+              <form id="serviceForm" class="space-y-4">
+                <input type="hidden" id="srvId" value="">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Nama Layanan *</label>
+                    <input type="text" id="srvName" required placeholder="Contoh: Modifikasi CB & Trail Custom" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Kategori *</label>
+                    <input type="text" id="srvCategory" required placeholder="Contoh: Modifikasi / Mesin & Balap / Tune Up / Repaint" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Harga / Estimasi Biaya *</label>
+                    <input type="text" id="srvPrice" required placeholder="Contoh: Mulai Rp 350.000 / Menyesuaikan Part" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                    <label class="inline-flex items-center gap-2 text-xs text-zinc-300 mt-2 cursor-pointer">
+                      <input type="checkbox" id="srvCustomPart" class="w-4 h-4 rounded accent-blue-600">
+                      <span>Harga menyesuaikan part / spesifikasi permintaan pelanggan</span>
+                    </label>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Upload Foto Layanan</label>
+                    <input type="file" id="srvPhotoFile" accept="image/*" class="w-full text-xs text-zinc-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-zinc-800 file:text-white">
+                    <input type="hidden" id="srvPhotoData" value="">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Deskripsi Layanan *</label>
+                  <textarea id="srvDesc" rows="2" required placeholder="Jelaskan detail pengerjaan..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"></textarea>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Keunggulan Layanan (Pisahkan dengan koma)</label>
+                  <input type="text" id="srvFeatures" placeholder="Contoh: Presisi Tinggi, Garansi Setting, Dokumentasi Foto" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                </div>
+                <div class="flex gap-2">
+                  <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">Simpan Layanan</button>
+                  <button type="button" onclick="resetServiceForm()" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-300">Reset Form</button>
+                </div>
+              </form>
+            </div>
+            <div id="adminServicesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+          </div>
+
+          <!-- TAB 5: GALERI PEKERJAAN -->
+          <div id="tab-gallery" class="admin-tab-content hidden space-y-6">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+              <h2 class="font-display text-2xl text-white mb-2">UPLOAD FOTO GALERI PEKERJAAN</h2>
+              <p class="text-xs text-zinc-400 mb-4">Foto yang diunggah pelanggan saat mengisi formulir SPK baru juga otomatis muncul di daftar bawah ini.</p>
+              <form id="galleryForm" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Judul Pekerjaan / Motor *</label>
+                  <input type="text" id="galTitle" required placeholder="Contoh: Modifikasi CB100 & Repaint" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Keterangan Singkat</label>
+                  <input type="text" id="galCaption" placeholder="Contoh: Custom Rangka & Cat Candy" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                </div>
+                <div class="flex gap-2 items-center">
+                  <div class="flex-1">
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Pilih Foto *</label>
+                    <input type="file" id="galPhotoFile" accept="image/*" required class="w-full text-xs text-zinc-400 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-zinc-800 file:text-white">
+                  </div>
+                  <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shrink-0">Upload</button>
+                </div>
+              </form>
+            </div>
+            <div id="adminGalleryList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+          </div>
+
+          <!-- TAB 6: REKENING & QRIS -->
+          <div id="tab-payments" class="admin-tab-content hidden space-y-6">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+              <h2 class="font-display text-2xl text-white mb-4">TAMBAH METODE PEMBAYARAN (REKENING / QRIS)</h2>
+              <form id="paymentForm" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Jenis Pembayaran *</label>
+                    <select id="payType" onchange="togglePayTypeFields()" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                      <option value="BANK">Transfer Rekening Bank</option>
+                      <option value="QRIS">QRIS Code (Gambar Barcode)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Nama Bank / E-Wallet / QRIS *</label>
+                    <input type="text" id="payProvider" required placeholder="Contoh: Bank BCA / BRI / QRIS BCM 64" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div id="payNumberField">
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Nomor Rekening *</label>
+                    <input type="text" id="payAccountNumber" placeholder="Contoh: 1234567890" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Atas Nama Pemilik / Merchant *</label>
+                    <input type="text" id="payAccountHolder" required placeholder="Contoh: BCM 64 WORKSHOP" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                  </div>
+                </div>
+                <div id="payQrisField" class="hidden">
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Upload Gambar QRIS *</label>
+                  <input type="file" id="payQrisFile" accept="image/*" class="w-full text-xs text-zinc-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-zinc-800 file:text-white">
+                </div>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">Simpan Metode Pembayaran</button>
+              </form>
+            </div>
+            <div id="adminPaymentsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+          </div>
+
+          <!-- TAB 7: PROMO & BANNER -->
+          <div id="tab-banners" class="admin-tab-content hidden space-y-6">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+              <h2 id="bannerFormTitle" class="font-display text-2xl text-white mb-4">TAMBAH / EDIT BANNER PROMO SLIDER</h2>
+              <form id="bannerForm" class="space-y-4">
+                <input type="hidden" id="banId" value="">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Judul Promo Utama *</label>
+                    <input type="text" id="banTitle" required placeholder="Contoh: Diskon 15% Paket Tune Up & Kirian CVT" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Subjudul / Keterangan Promo *</label>
+                    <input type="text" id="banSubtitle" required placeholder="Contoh: Berlaku untuk booking SPK online minggu ini!" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Gambar Banner</label>
+                    <input type="file" id="banPhotoFile" accept="image/*" class="w-full text-xs text-zinc-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-zinc-800 file:text-white">
+                    <input type="hidden" id="banPhotoData" value="">
+                  </div>
+                  <div class="pt-4">
+                    <label class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-200 cursor-pointer">
+                      <input type="checkbox" id="banActive" checked class="w-4 h-4 rounded accent-blue-600">
+                      <span>Aktifkan Banner di Slider Beranda</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">Simpan Banner</button>
+                  <button type="button" onclick="resetBannerForm()" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-300">Reset</button>
+                </div>
+              </form>
+            </div>
+            <div id="adminBannersList" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+          </div>
+
+          <!-- TAB 8: TESTIMONI -->
+          <div id="tab-testimonials" class="admin-tab-content hidden space-y-6">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+              <h2 class="font-display text-2xl text-white mb-2">TAMBAH TESTIMONI PELANGGAN</h2>
+              <p class="text-xs text-zinc-400 mb-4">Pelanggan yang memiliki Nomor SPK valid juga dapat mengirim ulasan langsung dari halaman depan.</p>
+              <form id="testimonialForm" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Nama Pelanggan *</label>
+                    <input type="text" id="testiName" required placeholder="Contoh: Dimas Saputra" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Motor & Jenis Pengerjaan *</label>
+                    <input type="text" id="testiBike" required placeholder="Contoh: Honda CB100 - Modifikasi & Repaint" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Rating Bintang</label>
+                    <select id="testiRating" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                      <option value="5">★★★★★ (5 Bintang)</option>
+                      <option value="4">★★★★☆ (4 Bintang)</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Isi Ulasan *</label>
+                  <textarea id="testiComment" rows="2" required placeholder="Tulis pengalaman pelanggan..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"></textarea>
+                </div>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">Simpan Testimoni</button>
+              </form>
+            </div>
+            <div id="adminTestimonialsList" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+          </div>
+
+          <!-- TAB 9: PENGATURAN BERANDA & BACKUP -->
+          <div id="tab-settings" class="admin-tab-content hidden space-y-6">
+            <form id="settingsForm" class="space-y-6">
+              <!-- Identitas & Teks Beranda -->
+              <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 space-y-4">
+                <h2 class="font-display text-2xl text-white">KONTROL KONTEN HALAMAN BERANDA (HERO)</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Nama Usaha / Bengkel *</label>
+                    <input type="text" id="setBrandName" required class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Tagline Header</label>
+                    <input type="text" id="setTagline" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Badge Atas Beranda</label>
+                  <input type="text" id="setHeroBadge" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Judul Utama Beranda (Hero Title)</label>
+                  <input type="text" id="setHeroTitle" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Subjudul Beranda (Hero Subtitle)</label>
+                  <textarea id="setHeroSubtitle" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Teks Tombol Utama</label>
+                    <input type="text" id="setHeroPrimaryBtn" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Teks Tombol Sekunder (WA)</label>
+                    <input type="text" id="setHeroSecondaryBtn" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                  <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
+                    <label class="block text-[11px] font-bold text-blue-400">Statistik 1</label>
+                    <input type="text" id="setStat1Val" placeholder="500+" class="w-full px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-white">
+                    <input type="text" id="setStat1Lbl" placeholder="Unit Motor Dikerjakan" class="w-full px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-white">
+                  </div>
+                  <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
+                    <label class="block text-[11px] font-bold text-blue-400">Statistik 2</label>
+                    <input type="text" id="setStat2Val" placeholder="100%" class="w-full px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-white">
+                    <input type="text" id="setStat2Lbl" placeholder="Transparansi SPK & Foto" class="w-full px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-white">
+                  </div>
+                  <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
+                    <label class="block text-[11px] font-bold text-blue-400">Statistik 3</label>
+                    <input type="text" id="setStat3Val" placeholder="Garansi" class="w-full px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-white">
+                    <input type="text" id="setStat3Lbl" placeholder="Setting & Hasil Cat" class="w-full px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-white">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Profil Workshop & Logo -->
+              <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 space-y-4">
+                <h2 class="font-display text-2xl text-white">PROFIL WORKSHOP, LOGO & LOKASI</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Upload Logo Usaha (Auto-Fit)</label>
+                    <input type="file" id="setLogoFile" accept="image/*" class="w-full text-xs text-zinc-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-zinc-800 file:text-white">
+                    <div id="setLogoPreview" class="mt-2 h-14 w-auto max-w-[12rem] rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-center overflow-hidden px-2 py-1"></div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Upload Foto Bagian Profil Bengkel</label>
+                    <input type="file" id="setAboutPhotoFile" accept="image/*" class="w-full text-xs text-zinc-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-zinc-800 file:text-white">
+                    <div id="setAboutPhotoPreview" class="mt-2 h-20 w-36 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-center overflow-hidden p-1"></div>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Deskripsi Profil Bengkel</label>
+                  <textarea id="setAboutText" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Nomor WhatsApp Admin (Format 628...)</label>
+                    <input type="text" id="setWhatsapp" placeholder="6282325445743" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Jam Operasional</label>
+                    <input type="text" id="setHours" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Alamat Lengkap Workshop</label>
+                  <input type="text" id="setAddress" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">URL Embed Google Maps (src iframe)</label>
+                  <input type="text" id="setMapEmbed" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+                </div>
+              </div>
+
+              <button type="submit" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold shadow-lg shadow-blue-600/25">Simpan Semua Pengaturan</button>
+            </form>
+
+            <!-- Backup & Restore -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 space-y-4">
+              <h2 class="font-display text-2xl text-white">BACKUP & RESTORE DATA SISTEM</h2>
+              <p class="text-xs text-zinc-400">Unduh cadangan seluruh data SPK, mekanik, layanan, foto, dan pengaturan ke file JSON.</p>
+              <div class="flex flex-wrap gap-3">
+                <button type="button" onclick="exportDatabaseJson()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-2">
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                  <span>Download Backup (.JSON)</span>
+                </button>
+                <label class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold flex items-center gap-2 cursor-pointer">
+                  <i data-lucide="upload" class="w-4 h-4 text-blue-400"></i>
+                  <span>Restore dari File JSON</span>
+                  <input type="file" id="importJsonInput" accept=".json" class="hidden">
+                </label>
+                <button type="button" onclick="resetDefaultDatabase()" class="px-4 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 text-xs font-semibold">
+                  Reset Data Default
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC & STATE MANAGEMENT                                   -->
+  <!-- ===================================================================== -->
+  <script>
+    const DB_STORAGE_KEY = 'bcm64_workshop_db_v4';
+    const AUTH_SESSION_KEY = 'bcm64_admin_logged_in';
+    const THEME_STORAGE_KEY = 'bcm64_theme_mode';
+
+    let dbState = null;
+    let activeServiceFilter = 'Semua';
+    let activeConsultFilter = 'answered';
+    let currentBannerIndex = 0;
+    let bannerSliderTimer = null;
+
+    function getDefaultDatabase() {
+      return {
+        settings: {
+          brandName: 'BCM 64 WORKSHOP',
+          tagline: 'TUNE UP • BORE UP • SETTING BALAP • REPAINT',
+          heroBadge: 'Bengkel Spesialis Sepeda Motor Harian, Modifikasi & Balap',
+          heroTitle: 'UPGRADE PERFORMA MOTOR BERSAMA BCM 64 WORKSHOP',
+          heroSubtitle: 'Spesialis Tune Up, Bore Up & Stroke Up mesin, Setting Balap / ECU Remap, Modifikasi CB, Trail & kaki-kaki, hingga Pengecatan (Repaint) full body & velg dengan standar presisi dan estimasi biaya transparan.',
+          heroPrimaryBtn: 'Booking Servis / SPK Motor',
+          heroSecondaryBtn: 'Konsultasi Mekanik via WA',
+          stat1Val: '500+',
+          stat1Lbl: 'Unit Motor Dikerjakan',
+          stat2Val: '100%',
+          stat2Lbl: 'Transparansi SPK & Foto',
+          stat3Val: 'Garansi',
+          stat3Lbl: 'Setting & Hasil Cat',
+          logoUrl: '',
+          aboutPhotoUrl: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=900&q=80',
+          aboutText: 'BCM 64 Workshop adalah bengkel sepeda motor yang melayani perawatan harian (Tune Up), modifikasi kaki-kaki, modifikasi CB, Trail, dll., upgrade kapasitas mesin (Bore Up / Stroke Up), setting balap, hingga pengecatan ulang (Repaint) body, rangka, dan velg. Setiap motor yang masuk tercatat dalam SPK digital dengan dokumentasi foto transparan.',
+          whatsapp: '6282325445743',
+          address: 'Jl. Raya Limpung Bandar km.11 No. 08, Langsean Gumawang, Jawa Tengah, Indonesia',
+          hours: 'Senin - Sabtu: 08.30 - 17.30 WIB | Minggu: Khusus Booking / Setting Lintasan',
+          mapEmbed: 'https://maps.google.com/maps?q=Langsean%20Gumawang%20Limpung%20Batang%20Jawa%20Tengah&t=&z=14&ie=UTF8&iwloc=&output=embed'
+        },
+        banners: [
+          {
+            id: 'ban-1',
+            title: 'PROMO TUNE UP & SETTING CVT / ECU',
+            subtitle: 'Gratis Injektor Cleaner + Cek Kompresi untuk Booking SPK Online Minggu Ini!',
+            imageUrl: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1000&q=80',
+            active: true
+          },
+          {
+            id: 'ban-2',
+            title: 'PAKET MODIFIKASI CB, TRAIL & BORE UP',
+            subtitle: 'Konsultasi spek mesin harian kencang maupun kompetisi langsung dengan mekanik kami!',
+            imageUrl: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1000&q=80',
+            active: true
+          }
+        ],
+        mechanics: [
+          {
+            id: 'mec-1',
+            name: 'Mas Arif BCM',
+            specialty: 'Engine Builder, Bore Up & Setting Balap',
+            experience: 'Kepala Mekanik • 9 Tahun Pengalaman',
+            phone: '082325445743',
+            status: 'Aktif Bertugas',
+            bio: 'Spesialis hitungan rasio kompresi, dial noken as, porting polish, dan setting mesin balap maupun touring jarak jauh.',
+            photoUrl: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=80'
+          },
+          {
+            id: 'mec-2',
+            name: 'Mas Galih',
+            specialty: 'Modifikasi CB, Trail & Kaki-Kaki',
+            experience: 'Spesialis Custom & Rangka',
+            phone: '',
+            status: 'Aktif Bertugas',
+            bio: 'Ahli peracikan rangka, suspensi upside down, arm custom, serta restorasi total motor klasik CB dan Trail trabas.',
+            photoUrl: 'https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=700&q=80'
+          },
+          {
+            id: 'mec-3',
+            name: 'Mas Rendi',
+            specialty: 'Tune Up Injeksi, CVT & Remap ECU',
+            experience: 'Spesialis Harian & Matic',
+            phone: '',
+            status: 'Aktif Bertugas',
+            bio: 'Penanganan servis berkala, pembersihan injektor, upgrade kirian CVT anti gredeg, dan kalibrasi AFR ECU.',
+            photoUrl: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80'
+          },
+          {
+            id: 'mec-4',
+            name: 'Mas Bayu',
+            specialty: 'Repaint Body, Rangka & Velg',
+            experience: 'Spesialis Pengecatan & Finishing',
+            phone: '',
+            status: 'Aktif Bertugas',
+            bio: 'Pengerjaan cat ulang full body, rangka, bak mesin, dan velg dengan epoxy kuat serta pernis kilap tahan lama.',
+            photoUrl: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=700&q=80'
+          }
+        ],
+        services: [
+          {
+            id: 'srv-1',
+            name: 'Tune Up & Servis Berkala',
+            category: 'Tune Up',
+            price: 'Mulai Rp 120.000',
+            customPart: false,
+            description: 'Pembersihan throttle body / karburator, cek busi, filter udara, setel klep, serta pengecekan kelistrikan & pengereman.',
+            features: ['Cek Kompresi Mesin', 'Pembersihan Injektor / Karbu', 'Setel Klep & Rantai'],
+            imageUrl: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80'
+          },
+          {
+            id: 'srv-2',
+            name: 'Bore Up & Stroke Up Harian / Balap',
+            category: 'Mesin & Balap',
+            price: 'Menyesuaikan Part Pelanggan',
+            customPart: true,
+            description: 'Upgrade kapasitas silinder, porting polish head, dial noken as, dan penyesuaian rasio kompresi sesuai spek permintaan.',
+            features: ['Part Sesuai Permintaan', 'Porting Polish Presisi', 'Garansi Setting Mesin'],
+            imageUrl: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80'
+          },
+          {
+            id: 'srv-3',
+            name: 'Modifikasi CB, Trail & Kaki-Kaki',
+            category: 'Modifikasi',
+            price: 'Menyesuaikan Part Pelanggan',
+            customPart: true,
+            description: 'Custom rangka, pemasangan suspensi USD, swing arm, pengereman cakram lebar, dan peremajaan tampilan CB & Trail.',
+            features: ['Custom Rangka & Kaki-Kaki', 'Part Bisa Bawa Sendiri / Request', 'Presisi & Kokoh'],
+            imageUrl: 'https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=800&q=80'
+          },
+          {
+            id: 'srv-4',
+            name: 'Setting Balap & Remap ECU / Karbu',
+            category: 'Mesin & Balap',
+            price: 'Mulai Rp 250.000',
+            customPart: false,
+            description: 'Penyetelan debit bahan bakar, pengapian, limiter RPM, dan racikan kirian CVT untuk akselerasi responsif.',
+            features: ['Remap ECU Standar / Racing', 'Jetting Karburator Akurat', 'Test Ride & Evaluasi'],
+            imageUrl: 'https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=800&q=80'
+          },
+          {
+            id: 'srv-5',
+            name: 'Repaint Full Body, Rangka & Velg',
+            category: 'Repaint',
+            price: 'Mulai Rp 350.000',
+            customPart: true,
+            description: 'Pengecatan ulang warna solid, metalik, maupun candy tone dengan epoxy anti karat dan clear coat tebal.',
+            features: ['Epoxy Dasar Kuat', 'Pernis Tebal & Mengkilap', 'Bisa Request Warna Khusus'],
+            imageUrl: 'https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=800&q=80'
+          }
+        ],
+        gallery: [
+          {
+            id: 'gal-1',
+            title: 'Bore Up & Porting Head 183cc',
+            caption: 'Perakitan blok silinder & dial noken as presisi tinggi',
+            imageUrl: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80',
+            date: '2026-12-01'
+          },
+          {
+            id: 'gal-2',
+            title: 'Modifikasi Honda CB & Kaki-Kaki',
+            caption: 'Custom rangka, suspensi depan, dan finishing cat rangka',
+            imageUrl: 'https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=800&q=80',
+            date: '2026-12-02'
+          },
+          {
+            id: 'gal-3',
+            title: 'Repaint Full Body & Velg Racing',
+            caption: 'Hasil finishing clear coat mengkilap sebelum serah terima',
+            imageUrl: 'https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=800&q=80',
+            date: '2026-12-03'
+          }
+        ],
+        payments: [
+          {
+            id: 'pay-1',
+            type: 'BANK',
+            provider: 'Bank BRI',
+            accountNumber: '640101012345530',
+            accountHolder: 'BCM 64 WORKSHOP',
+            qrisUrl: ''
+          },
+          {
+            id: 'pay-2',
+            type: 'BANK',
+            provider: 'Bank BCA',
+            accountNumber: '8640123456',
+            accountHolder: 'BCM 64 WORKSHOP',
+            qrisUrl: ''
+          }
+        ],
+        spkRequests: [
+          {
+            id: 'spk-sample-1',
+            code: 'SPK-6401',
+            customerName: 'Deni Kurniawan',
+            customerPhone: '081234567891',
+            bikeModel: 'Yamaha Aerox 155',
+            plateNumber: 'G 4521 BG',
+            bookingDate: '2026-12-04',
+            serviceName: 'Setting Balap & Remap ECU / Karbu',
+            paymentMethod: 'Transfer Bank BRI',
+            notes: 'Setting kirian CVT + remap ECU harian kencang, knalpot racing standar.',
+            mechanicId: 'mec-1',
+            mechanicName: 'Mas Arif BCM',
+            photoUrl: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=700&q=80',
+            status: 'Selesai',
+            createdAt: '2026-12-04 09:15'
+          }
+        ],
+        consultations: [
+          {
+            id: 'cons-1',
+            name: 'Bagas Adi',
+            bike: 'Honda Vario 150',
+            topic: 'Tune Up & Servis',
+            question: 'Tarikan awal Vario 150 saya terasa gredeg dan agak berat di putaran tengah, sebaiknya ambil paket tune up atau kirian CVT?',
+            reply: 'Halo Mas Bagas, untuk gejala gredeg di putaran awal disarankan ambil Paket Tune Up + Servis Kirian CVT lengkap (pembersihan mangkok ganda, cek roller, dan per CVT). Estimasi pengerjaan sekitar 1,5 jam di bengkel.',
+            repliedAt: '2026-12-03',
+            replies: [],
+            createdAt: '2026-12-03 14:20'
+          },
+          {
+            id: 'cons-2',
+            name: 'Rizky Pratama',
+            bike: 'Honda CB 100',
+            topic: 'Modifikasi CB / Trail',
+            question: 'Kalau mau bangun mesin CB harian touring spek Tiger/MP langkah aman tanpa cepat panas estimasinya berapa dan butuh waktu berapa lama?',
+            reply: 'Untuk spek touring harian aman (langkah 66-68mm + oil cooler opsional), part bisa menyesuaikan budget maupun permintaan Mas Rizky. Pengerjaan mesin dan dial noken sekitar 3-4 hari kerja dengan dokumentasi foto tiap tahap.',
+            repliedAt: '2026-12-04',
+            replies: [],
+            createdAt: '2026-12-04 10:05'
+          }
+        ],
+        testimonials: [
+          {
+            id: 'testi-1',
+            spkCode: 'SPK-6401',
+            name: 'Deni Kurniawan',
+            bike: 'Yamaha Aerox 155 — Setting Balap & Remap ECU',
+            rating: 5,
+            comment: 'Tarikan bawah sampai atas padat tanpa brebet. Mekaniknya komunikatif dan estimasi biayanya transparan sejak awal.'
+          },
+          {
+            id: 'testi-2',
+            spkCode: 'SPK-6400',
+            name: 'Reza Mahendra',
+            bike: 'Honda CB 100 — Bore Up & Modifikasi',
+            rating: 5,
+            comment: 'Bore up harian di BCM 64 Workshop hasilnya adem, bertenaga, dan tiap tahap perakitan mesin difotokan rapi di SPK.'
+          },
+          {
+            id: 'testi-3',
+            spkCode: 'SPK-6399',
+            name: 'Fajar Nugroho',
+            bike: 'Kawasaki KLX 150 — Repaint & Kaki-kaki',
+            rating: 5,
+            comment: 'Hasil pengecatannya mulus banget seperti cat pabrikan, pernisnya tebal dan mengkilap. Booking lewat web juga gampang.'
+          }
+        ],
+        notifications: [
+          {
+            id: 'notif-init-1',
+            type: 'SPK',
+            targetTab: 'spk',
+            title: 'SPK Terdaftar: SPK-6401 (Deni Kurniawan)',
+            desc: 'Yamaha Aerox 155 • Setting Balap & Remap ECU',
+            time: 'Hari ini',
+            read: false
+          }
+        ]
+      };
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(DB_STORAGE_KEY);
+        if (!raw) {
+          dbState = getDefaultDatabase();
+          saveDB();
+        } else {
+          const parsed = JSON.parse(raw);
+          const def = getDefaultDatabase();
+          dbState = {
+            ...def,
+            ...parsed,
+            settings: { ...def.settings, ...(parsed.settings || {}) }
+          };
+          if (!Array.isArray(dbState.mechanics)) dbState.mechanics = def.mechanics;
+          if (!Array.isArray(dbState.consultations)) dbState.consultations = def.consultations;
+          if (!Array.isArray(dbState.notifications)) dbState.notifications = [];
+        }
+      } catch (e) {
+        dbState = getDefaultDatabase();
+      }
+    }
+
+    function saveDB() {
+      try {
+        localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(dbState));
+      } catch (e) {
+        showToast('Penyimpanan penuh. Kurangi ukuran foto galeri/SPK.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // SAFE DOM HELPERS
+    // =========================================================================
+    function setText(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    }
+
+    function setHtml(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = val;
+    }
+
+    function setVal(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
+    }
+
+    function bindSubmit(id, handler) {
+      const form = document.getElementById(id);
+      if (form) form.addEventListener('submit', handler);
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const div = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-red-600 text-white border-red-400/40'
+        : type === 'warning'
+          ? 'bg-amber-600 text-white border-amber-400/40'
+          : 'bg-blue-600 text-white border-blue-400/40';
+      div.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 ${colors}`;
+      div.innerHTML = `<span>${msg}</span>`;
+      container.appendChild(div);
+      setTimeout(() => {
+        div.remove();
+      }, 3600);
+    }
+
+    function askConfirm(title, message, onConfirm) {
+      const modal = document.getElementById('confirmModal');
+      if (!modal) {
+        onConfirm();
+        return;
+      }
+      setText('confirmTitle', title);
+      setText('confirmMessage', message);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const cancelBtn = document.getElementById('confirmCancelBtn');
+      const okBtn = document.getElementById('confirmOkBtn');
+
+      const close = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      cancelBtn.onclick = close;
+      okBtn.onclick = () => {
+        close();
+        onConfirm();
+      };
+    }
+
+    function compressImageFile(file, maxWidth = 1000, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const isPng = file.type === 'image/png' || file.type === 'image/webp';
+            resolve(isPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
+    // THEME & NAVIGATION
+    // =========================================================================
+    function applyThemeMode(mode) {
+      if (mode === 'light') {
+        document.body.classList.add('theme-light');
+      } else {
+        document.body.classList.remove('theme-light');
+      }
+      localStorage.setItem(THEME_STORAGE_KEY, mode);
+      document.querySelectorAll('.theme-toggle-label').forEach(el => {
+        el.textContent = mode === 'light' ? 'Gelap' : 'Terang';
+      });
+    }
+
+    function toggleThemeMode() {
+      const isLight = document.body.classList.contains('theme-light');
+      applyThemeMode(isLight ? 'dark' : 'light');
+    }
+
+    function toggleMobileMenu() {
+      const m = document.getElementById('mobileMenu');
+      if (m) m.classList.toggle('hidden');
+    }
+
+    function switchToAdmin() {
+      document.getElementById('publicView')?.classList.add('hidden');
+      document.getElementById('adminView')?.classList.remove('hidden');
+      if (sessionStorage.getItem(AUTH_SESSION_KEY) === 'true') {
+        document.getElementById('adminLoginBox')?.classList.add('hidden');
+        document.getElementById('adminDashboardBox')?.classList.remove('hidden');
+        renderAllUI();
+      } else {
+        document.getElementById('adminLoginBox')?.classList.remove('hidden');
+        document.getElementById('adminDashboardBox')?.classList.add('hidden');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function switchToPublic() {
+      document.getElementById('adminView')?.classList.add('hidden');
+      document.getElementById('publicView')?.classList.remove('hidden');
+      renderAllUI();
+    }
+
+    function quickDemoLogin() {
+      sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
+      switchToAdmin();
+      showToast('Berhasil masuk ke Dashboard Admin!');
+    }
+
+    function adminLogout() {
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      switchToPublic();
+      showToast('Anda telah keluar dari panel admin.');
+    }
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`)?.classList.remove('hidden');
+
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.remove('text-zinc-400', 'hover:bg-zinc-800/70', 'hover:text-white');
+          btn.classList.add('bg-blue-600', 'text-white');
+        } else {
+          btn.classList.remove('bg-blue-600', 'text-white');
+          btn.classList.add('text-zinc-400', 'hover:bg-zinc-800/70', 'hover:text-white');
+        }
+      });
+
+      const scrollArea = document.getElementById('adminScrollContainer');
+      if (scrollArea) scrollArea.scrollTop = 0;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // RENDER SETTINGS & HERO BANNER SLIDER
+    // =========================================================================
+    function renderSettingsUI() {
+      const s = dbState.settings;
+      setText('navBrandName', s.brandName);
+      setText('navBrandTagline', s.tagline);
+      setText('footerBrandName', s.brandName);
+      setText('footerCopyrightName', s.brandName);
+      setText('heroBadgeText', s.heroBadge);
+      setText('heroTitleText', s.heroTitle);
+      setText('heroSubtitleText', s.heroSubtitle);
+      setText('heroPrimaryBtnText', s.heroPrimaryBtn);
+      setText('heroSecondaryBtnText', s.heroSecondaryBtn);
+      setText('heroStat1Val', s.stat1Val);
+      setText('heroStat1Lbl', s.stat1Lbl);
+      setText('heroStat2Val', s.stat2Val);
+      setText('heroStat2Lbl', s.stat2Lbl);
+      setText('heroStat3Val', s.stat3Val);
+      setText('heroStat3Lbl', s.stat3Lbl);
+      setText('aboutText', s.aboutText);
+      setText('footerAboutShort', s.aboutText);
+      setText('footerAddressText', s.address);
+      setHtml('footerHoursText', (s.hours || '').replace('|', '<br>'));
+
+      const waClean = (s.whatsapp || '6282325445743').replace(/[^0-9]/g, '');
+      const waUrl = `https://wa.me/${waClean}`;
+      ['headerWaBtn', 'heroWaBtn', 'footerWaLink', 'discussionWaBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = waUrl;
+      });
+      setText('footerPhoneText', `WhatsApp: +${waClean.slice(0, 2)} ${waClean.slice(2, 5)}-${waClean.slice(5, 9)}-${waClean.slice(9)}`);
+
+      const aboutImg = document.getElementById('aboutSectionImg');
+      if (aboutImg && s.aboutPhotoUrl) aboutImg.src = s.aboutPhotoUrl;
+
+      const logoHtml = s.logoUrl
+        ? `<img src="${s.logoUrl}" alt="Logo ${s.brandName}" class="h-9 sm:h-10 w-auto max-w-[8rem] object-contain">`
+        : `<i data-lucide="wrench" class="w-5 h-5 text-blue-400"></i>`;
+      setHtml('navLogoWrapper', logoHtml);
+      setHtml('footerLogoWrapper', logoHtml);
+
+      const mapContainer = document.getElementById('footerMapContainer');
+      if (mapContainer && s.mapEmbed) {
+        mapContainer.innerHTML = `<iframe src="${s.mapEmbed}" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+      }
+
+      // Isi form pengaturan admin
+      setVal('setBrandName', s.brandName);
+      setVal('setTagline', s.tagline);
+      setVal('setHeroBadge', s.heroBadge);
+      setVal('setHeroTitle', s.heroTitle);
+      setVal('setHeroSubtitle', s.heroSubtitle);
+      setVal('setHeroPrimaryBtn', s.heroPrimaryBtn);
+      setVal('setHeroSecondaryBtn', s.heroSecondaryBtn);
+      setVal('setStat1Val', s.stat1Val);
+      setVal('setStat1Lbl', s.stat1Lbl);
+      setVal('setStat2Val', s.stat2Val);
+      setVal('setStat2Lbl', s.stat2Lbl);
+      setVal('setStat3Val', s.stat3Val);
+      setVal('setStat3Lbl', s.stat3Lbl);
+      setVal('setAboutText', s.aboutText);
+      setVal('setWhatsapp', s.whatsapp);
+      setVal('setAddress', s.address);
+      setVal('setHours', s.hours);
+      setVal('setMapEmbed', s.mapEmbed);
+
+      setHtml('setLogoPreview', s.logoUrl ? `<img src="${s.logoUrl}" class="max-h-12 w-auto object-contain">` : `<span class="text-[11px] text-zinc-500">Default Icon</span>`);
+      setHtml('setAboutPhotoPreview', s.aboutPhotoUrl ? `<img src="${s.aboutPhotoUrl}" class="max-h-18 w-auto object-contain">` : `<span class="text-[11px] text-zinc-500">Belum ada foto</span>`);
+    }
+
+    function renderBannersUI() {
+      const activeBanners = (dbState.banners || []).filter(b => b.active);
+      const topBar = document.getElementById('topPromoBar');
+      if (activeBanners.length > 0) {
+        if (currentBannerIndex >= activeBanners.length) currentBannerIndex = 0;
+        const current = activeBanners[currentBannerIndex];
+        topBar?.classList.remove('hidden');
+        setText('topPromoText', `${current.title} — ${current.subtitle}`);
+        setText('heroBannerTitle', current.title);
+        setText('heroBannerDesc', current.subtitle);
+        const img = document.getElementById('heroBannerImg');
+        if (img && current.imageUrl) img.src = current.imageUrl;
+
+        const prevBtn = document.getElementById('bannerPrevBtn');
+        const nextBtn = document.getElementById('bannerNextBtn');
+        if (activeBanners.length > 1) {
+          prevBtn?.classList.remove('hidden');
+          nextBtn?.classList.remove('hidden');
+        } else {
+          prevBtn?.classList.add('hidden');
+          nextBtn?.classList.add('hidden');
+        }
+
+        setHtml('bannerSliderDots', activeBanners.map((_, idx) => `
+          <button type="button" onclick="goToHeroBanner(${idx})" class="h-2 rounded-full transition-all ${idx === currentBannerIndex ? 'w-6 bg-blue-500' : 'w-2 bg-white/40'}"></button>
+        `).join(''));
+      } else {
+        topBar?.classList.add('hidden');
+      }
+
+      setHtml('adminBannersList', (dbState.banners || []).map(b => `
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-40 bg-zinc-950 flex items-center justify-center p-2 relative">
+              <img src="${b.imageUrl || 'https://placehold.co/800x450/18181b/2563eb?text=Banner+Promo'}" class="w-full h-full object-contain rounded-lg soft-img-motion">
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${b.active ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-zinc-800 text-zinc-400'}">
+                ${b.active ? 'Aktif di Beranda' : 'Nonaktif'}
+              </span>
+            </div>
+            <div class="p-4">
+              <h4 class="font-bold text-white text-sm">${b.title}</h4>
+              <p class="text-xs text-zinc-400 mt-1">${b.subtitle}</p>
+            </div>
+          </div>
+          <div class="p-4 pt-0 flex gap-2">
+            <button type="button" onclick="editBanner('${b.id}')" class="flex-1 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white">Edit</button>
+            <button type="button" onclick="deleteBanner('${b.id}')" class="py-2 px-3 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-xs font-semibold text-red-400">Hapus</button>
+          </div>
+        </div>
+      `).join(''));
+    }
+
+    function prevHeroBanner() {
+      const active = (dbState.banners || []).filter(b => b.active);
+      if (active.length <= 1) return;
+      currentBannerIndex = (currentBannerIndex - 1 + active.length) % active.length;
+      renderBannersUI();
+    }
+
+    function nextHeroBanner() {
+      const active = (dbState.banners || []).filter(b => b.active);
+      if (active.length <= 1) return;
+      currentBannerIndex = (currentBannerIndex + 1) % active.length;
+      renderBannersUI();
+    }
+
+    function goToHeroBanner(idx) {
+      currentBannerIndex = idx;
+      renderBannersUI();
+    }
+
+    function startBannerAutoSlider() {
+      if (bannerSliderTimer) clearInterval(bannerSliderTimer);
+      bannerSliderTimer = setInterval(() => {
+        const active = (dbState.banners || []).filter(b => b.active);
+        if (active.length > 1) {
+          currentBannerIndex = (currentBannerIndex + 1) % active.length;
+          renderBannersUI();
+        }
+      }, 5000);
+    }
+
+    function editBanner(id) {
+      const b = (dbState.banners || []).find(x => x.id === id);
+      if (!b) return;
+      setText('bannerFormTitle', `EDIT BANNER: ${b.title}`);
+      setVal('banId', b.id);
+      setVal('banTitle', b.title);
+      setVal('banSubtitle', b.subtitle);
+      setVal('banPhotoData', b.imageUrl || '');
+      const chk = document.getElementById('banActive');
+      if (chk) chk.checked = !!b.active;
+      document.getElementById('bannerForm')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetBannerForm() {
+      setText('bannerFormTitle', 'TAMBAH / EDIT BANNER PROMO SLIDER');
+      setVal('banId', '');
+      document.getElementById('bannerForm')?.reset();
+      setVal('banPhotoData', '');
+    }
+
+    function deleteBanner(id) {
+      askConfirm('Hapus Banner', 'Hapus banner promo ini dari daftar?', () => {
+        dbState.banners = dbState.banners.filter(b => b.id !== id);
+        saveDB();
+        renderBannersUI();
+        showToast('Banner berhasil dihapus.');
+      });
+    }
+
+    // =========================================================================
+    // RENDER SERVICES & MECHANICS (CRUD)
+    // =========================================================================
+    function renderServicesUI() {
+      const services = dbState.services || [];
+      const categories = ['Semua', ...new Set(services.map(s => s.category))];
+
+      setHtml('serviceCategoryFilters', categories.map(cat => `
+        <button type="button" onclick="filterServices('${cat}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${activeServiceFilter === cat ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/25' : 'bg-zinc-900 border border-zinc-800 text-zinc-300 hover:bg-zinc-800'}">
+          ${cat}
+        </button>
+      `).join(''));
+
+      const filtered = activeServiceFilter === 'Semua' ? services : services.filter(s => s.category === activeServiceFilter);
+
+      setHtml('publicServicesGrid', filtered.map(srv => `
+        <div class="bg-zinc-900 border border-zinc-800 hover:border-blue-500/40 rounded-3xl overflow-hidden flex flex-col justify-between transition group shadow-lg">
+          <div>
+            <div class="relative h-48 bg-zinc-950 overflow-hidden flex items-center justify-center p-2">
+              <img src="${srv.imageUrl || 'https://placehold.co/800x500/18181b/2563eb?text=Layanan+BCM64'}" onerror="this.src='https://placehold.co/800x500/18181b/2563eb?text=Layanan+BCM64'" alt="${srv.name}" class="w-full h-full object-contain rounded-xl soft-img-motion">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-zinc-950/85 border border-zinc-700 text-[11px] font-bold text-blue-400">
+                ${srv.category}
+              </span>
+              ${srv.customPart ? `<span class="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold">Sesuai Part Pelanggan</span>` : ''}
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-bold text-lg text-white leading-snug">${srv.name}</h3>
+              </div>
+              <p class="text-sm font-extrabold text-blue-400">${srv.price}</p>
+              <p class="text-xs text-zinc-400 leading-relaxed">${srv.description}</p>
+              <ul class="space-y-1.5 pt-2 border-t border-zinc-800/80">
+                ${(srv.features || []).map(f => `
+                  <li class="flex items-center gap-2 text-xs text-zinc-300">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+                    <span>${f}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <a href="#booking" onclick="selectServiceInBooking('${srv.name.replace(/'/g, "\\'")}')" class="w-full py-3 rounded-xl bg-zinc-800 hover:bg-blue-600 text-white text-xs font-bold transition flex items-center justify-center gap-2">
+              <span>Pilih Layanan Ini</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+      `).join(''));
+
+      setHtml('spkServiceSelect', services.map(s => `<option value="${s.name}">${s.name} (${s.price})</option>`).join(''));
+
+      setHtml('adminServicesList', services.map(srv => `
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-40 bg-zinc-950 flex items-center justify-center p-2 relative">
+              <img src="${srv.imageUrl || 'https://placehold.co/800x500/18181b/2563eb?text=Layanan'}" class="w-full h-full object-contain rounded-lg soft-img-motion">
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-zinc-900/90 border border-zinc-700 text-[10px] font-bold text-blue-400">${srv.category}</span>
+            </div>
+            <div class="p-4 space-y-1.5">
+              <h4 class="font-bold text-white text-sm">${srv.name}</h4>
+              <p class="text-xs font-bold text-emerald-400">${srv.price}</p>
+              <p class="text-xs text-zinc-400 line-clamp-2">${srv.description}</p>
+            </div>
+          </div>
+          <div class="p-4 pt-0 flex gap-2">
+            <button type="button" onclick="editService('${srv.id}')" class="flex-1 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white">Edit</button>
+            <button type="button" onclick="deleteService('${srv.id}')" class="py-2 px-3 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-xs font-semibold text-red-400">Hapus</button>
+          </div>
+        </div>
+      `).join(''));
+    }
+
+    function filterServices(cat) {
+      activeServiceFilter = cat;
+      renderServicesUI();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function selectServiceInBooking(serviceName) {
+      const sel = document.getElementById('spkServiceSelect');
+      if (sel) sel.value = serviceName;
+    }
+
+    function editService(id) {
+      const srv = (dbState.services || []).find(x => x.id === id);
+      if (!srv) return;
+      setText('serviceFormTitle', `EDIT LAYANAN: ${srv.name}`);
+      setVal('srvId', srv.id);
+      setVal('srvName', srv.name);
+      setVal('srvCategory', srv.category);
+      setVal('srvPrice', srv.price);
+      setVal('srvDesc', srv.description);
+      setVal('srvFeatures', (srv.features || []).join(', '));
+      setVal('srvPhotoData', srv.imageUrl || '');
+      const chk = document.getElementById('srvCustomPart');
+      if (chk) chk.checked = !!srv.customPart;
+      document.getElementById('serviceForm')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetServiceForm() {
+      setText('serviceFormTitle', 'TAMBAH JENIS LAYANAN BARU');
+      setVal('srvId', '');
+      document.getElementById('serviceForm')?.reset();
+      setVal('srvPhotoData', '');
+    }
+
+    function deleteService(id) {
+      askConfirm('Hapus Layanan', 'Apakah Anda yakin ingin menghapus layanan ini?', () => {
+        dbState.services = dbState.services.filter(s => s.id !== id);
+        saveDB();
+        renderServicesUI();
+        if (window.lucide) lucide.createIcons();
+        showToast('Layanan berhasil dihapus.');
+      });
+    }
+
+    function renderMechanicsUI() {
+      const mechanics = dbState.mechanics || [];
+      setHtml('publicMechanicsGrid', mechanics.map(m => {
+        const statusColor = m.status === 'Aktif Bertugas'
+          ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+          : m.status === 'Setting Lintasan'
+            ? 'bg-amber-500/15 text-amber-400 border-amber-500/30'
+            : 'bg-zinc-800 text-zinc-400 border-zinc-700';
+        return `
+          <div class="bg-zinc-900 border border-zinc-800 hover:border-blue-500/40 rounded-3xl overflow-hidden flex flex-col justify-between transition group shadow-lg">
+            <div>
+              <div class="relative h-48 bg-zinc-950 overflow-hidden flex items-center justify-center p-2">
+                <img src="${m.photoUrl || 'https://placehold.co/600x450/18181b/2563eb?text=Mekanik+BCM64'}" onerror="this.src='https://placehold.co/600x450/18181b/2563eb?text=Mekanik+BCM64'" alt="${m.name}" class="w-full h-full object-contain rounded-xl soft-img-motion">
+                <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${statusColor}">
+                  ${m.status || 'Aktif Bertugas'}
+                </span>
+              </div>
+              <div class="p-5 space-y-2">
+                <span class="text-[11px] font-bold text-blue-400 uppercase tracking-wider block">${m.experience || 'Mekanik Spesialis'}</span>
+                <h3 class="font-bold text-lg text-white leading-snug">${m.name}</h3>
+                <p class="text-xs font-semibold text-sky-400">${m.specialty}</p>
+                <p class="text-xs text-zinc-400 leading-relaxed pt-1">${m.bio || ''}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 pt-2">
+              <a href="#booking" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-blue-600 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
+                <span>Booking Servis</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('') || `<p class="text-zinc-500 text-sm col-span-full text-center py-8">Belum ada data mekanik terdaftar.</p>`);
+
+      setHtml('adminMechanicsList', mechanics.map(m => `
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-40 bg-zinc-950 overflow-hidden flex items-center justify-center p-2">
+              <img src="${m.photoUrl || 'https://placehold.co/600x450/18181b/2563eb?text=Mekanik'}" class="w-full h-full object-contain rounded-lg soft-img-motion">
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-zinc-900/90 border border-zinc-700 text-[10px] font-bold text-blue-400">${m.status || 'Aktif Bertugas'}</span>
+            </div>
+            <div class="p-4 space-y-1">
+              <span class="text-[11px] font-bold text-emerald-400">${m.experience || ''}</span>
+              <h4 class="font-bold text-white text-sm">${m.name}</h4>
+              <p class="text-xs font-semibold text-blue-400">${m.specialty}</p>
+              ${m.phone ? `<p class="text-[11px] text-zinc-400">HP/WA: ${m.phone}</p>` : ''}
+              <p class="text-xs text-zinc-400 line-clamp-2 pt-1">${m.bio || '-'}</p>
+            </div>
+          </div>
+          <div class="p-4 pt-0 flex gap-2">
+            <button type="button" onclick="editMechanic('${m.id}')" class="flex-1 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white">Edit</button>
+            <button type="button" onclick="deleteMechanic('${m.id}')" class="py-2 px-3 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-xs font-semibold text-red-400">Hapus</button>
+          </div>
+        </div>
+      `).join('') || `<p class="text-zinc-500 text-sm col-span-full">Belum ada data mekanik.</p>`);
+    }
+
+    function editMechanic(id) {
+      const m = (dbState.mechanics || []).find(x => x.id === id);
+      if (!m) return;
+      setText('mechanicFormTitle', `EDIT MEKANIK: ${m.name}`);
+      setVal('mecId', m.id);
+      setVal('mecName', m.name);
+      setVal('mecSpecialty', m.specialty);
+      setVal('mecExperience', m.experience || '');
+      setVal('mecPhone', m.phone || '');
+      setVal('mecStatus', m.status || 'Aktif Bertugas');
+      setVal('mecBio', m.bio || '');
+      setVal('mecPhotoData', m.photoUrl || '');
+      const prev = document.getElementById('mecPhotoPreview');
+      if (prev && m.photoUrl) {
+        prev.classList.remove('hidden');
+        const img = prev.querySelector('img');
+        if (img) img.src = m.photoUrl;
+      }
+      document.getElementById('mechanicForm')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetMechanicForm() {
+      setText('mechanicFormTitle', 'TAMBAH DATA MEKANIK BARU');
+      setVal('mecId', '');
+      document.getElementById('mechanicForm')?.reset();
+      setVal('mecPhotoData', '');
+      document.getElementById('mecPhotoPreview')?.classList.add('hidden');
+    }
+
+    function deleteMechanic(id) {
+      askConfirm('Hapus Data Mekanik', 'Apakah Anda yakin ingin menghapus data mekanik ini?', () => {
+        dbState.mechanics = (dbState.mechanics || []).filter(m => m.id !== id);
+        saveDB();
+        renderMechanicsUI();
+        renderAdminSpkUI();
+        if (window.lucide) lucide.createIcons();
+        showToast('Data mekanik berhasil dihapus.');
+      });
+    }
+
+    // =========================================================================
+    // RENDER GALLERY, PAYMENTS, TESTIMONIALS, CONSULTATIONS
+    // =========================================================================
+    function renderGalleryUI() {
+      const gal = dbState.gallery || [];
+      setHtml('publicGalleryGrid', gal.map(item => `
+        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden group shadow-lg">
+          <div class="h-56 bg-zinc-950 overflow-hidden flex items-center justify-center p-2">
+            <img src="${item.imageUrl}" onerror="this.src='https://placehold.co/800x600/18181b/2563eb?text=Galeri+BCM64'" alt="${item.title}" class="w-full h-full object-contain rounded-xl soft-img-motion">
+          </div>
+          <div class="p-5">
+            <span class="text-[11px] text-blue-400 font-semibold">${item.date || 'Dokumentasi SPK'}</span>
+            <h3 class="font-bold text-base text-white mt-0.5">${item.title}</h3>
+            <p class="text-xs text-zinc-400 mt-1">${item.caption || ''}</p>
+          </div>
+        </div>
+      `).join(''));
+
+      setHtml('adminGalleryList', gal.map(item => `
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-36 bg-zinc-950 flex items-center justify-center p-2">
+              <img src="${item.imageUrl}" class="w-full h-full object-contain rounded-lg">
+            </div>
+            <div class="p-3">
+              <h4 class="font-bold text-xs text-white truncate">${item.title}</h4>
+              <p class="text-[11px] text-zinc-400 truncate">${item.caption || '-'}</p>
+            </div>
+          </div>
+          <div class="p-3 pt-0">
+            <button type="button" onclick="deleteGallery('${item.id}')" class="w-full py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-semibold">Hapus Foto</button>
+          </div>
+        </div>
+      `).join(''));
+    }
+
+    function deleteGallery(id) {
+      askConfirm('Hapus Foto Galeri', 'Hapus foto ini dari galeri pekerjaan?', () => {
+        dbState.gallery = dbState.gallery.filter(g => g.id !== id);
+        saveDB();
+        renderGalleryUI();
+        showToast('Foto galeri dihapus.');
+      });
+    }
+
+    function renderPaymentsUI() {
+      const pays = dbState.payments || [];
+      setHtml('publicPaymentList', pays.map(p => `
+        <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm text-white">${p.provider}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-blue-600/15 text-blue-400 text-[10px] font-bold">${p.type}</span>
+          </div>
+          ${p.type === 'QRIS' && p.qrisUrl ? `
+            <div class="p-3 bg-white rounded-xl flex justify-center">
+              <img src="${p.qrisUrl}" alt="QRIS ${p.provider}" class="max-h-48 w-auto object-contain">
+            </div>
+          ` : `
+            <div class="flex items-center justify-between gap-2 bg-zinc-900 px-3 py-2 rounded-xl border border-zinc-800">
+              <span class="font-mono text-sm font-bold text-sky-400">${p.accountNumber}</span>
+              <button type="button" onclick="copyTextValue('${p.accountNumber}')" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-blue-600 text-white text-[11px] font-semibold transition">Salin</button>
+            </div>
+          `}
+          <p class="text-xs text-zinc-400">A/N: <strong class="text-zinc-200">${p.accountHolder}</strong></p>
+        </div>
+      `).join(''));
+
+      setHtml('spkPaymentSelect', [
+        '<option value="Bayar di Bengkel (Tunai / Transfer)">Bayar di Bengkel (Tunai / Transfer)</option>',
+        ...pays.map(p => `<option value="${p.provider} (${p.accountNumber || 'QRIS'})">${p.provider} — A/N ${p.accountHolder}</option>`)
+      ].join(''));
+
+      setHtml('adminPaymentsList', pays.map(p => `
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-bold text-blue-400 uppercase">${p.type}</span>
+            <h4 class="font-bold text-white text-sm mt-0.5">${p.provider}</h4>
+            <p class="font-mono text-xs text-sky-400 mt-1">${p.accountNumber || 'QRIS Image'}</p>
+            <p class="text-xs text-zinc-400 mt-0.5">A/N: ${p.accountHolder}</p>
+          </div>
+          <button type="button" onclick="deletePayment('${p.id}')" class="w-full py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-semibold">Hapus</button>
+        </div>
+      `).join(''));
+    }
+
+    function copyTextValue(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(`Nomor rekening ${text} berhasil disalin!`);
+    }
+
+    function togglePayTypeFields() {
+      const type = document.getElementById('payType')?.value;
+      if (type === 'QRIS') {
+        document.getElementById('payNumberField')?.classList.add('hidden');
+        document.getElementById('payQrisField')?.classList.remove('hidden');
+      } else {
+        document.getElementById('payNumberField')?.classList.remove('hidden');
+        document.getElementById('payQrisField')?.classList.add('hidden');
+      }
+    }
+
+    function deletePayment(id) {
+      askConfirm('Hapus Rekening', 'Hapus metode pembayaran ini?', () => {
+        dbState.payments = dbState.payments.filter(p => p.id !== id);
+        saveDB();
+        renderPaymentsUI();
+        showToast('Metode pembayaran dihapus.');
+      });
+    }
+
+    function renderTestimonialsUI() {
+      const list = dbState.testimonials || [];
+      setHtml('publicTestimonialsGrid', list.map(t => `
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex flex-col justify-between gap-3 shadow">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-amber-400 text-xs tracking-wider">${'★'.repeat(t.rating || 5)}</span>
+              ${t.spkCode ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold">${t.spkCode}</span>` : ''}
+            </div>
+            <p class="text-xs text-zinc-300 leading-relaxed italic">"${t.comment}"</p>
+          </div>
+          <div class="pt-2 border-t border-zinc-800/80 flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-full bg-blue-600/20 text-blue-400 font-bold text-xs flex items-center justify-center shrink-0">
+              ${(t.name || 'P').charAt(0).toUpperCase()}
+            </div>
+            <div class="min-w-0">
+              <p class="font-bold text-xs text-white truncate">${t.name}</p>
+              <p class="text-[11px] text-zinc-400 truncate">${t.bike}</p>
+            </div>
+          </div>
+        </div>
+      `).join(''));
+
+      setHtml('adminTestimonialsList', list.map(t => `
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-amber-400 text-xs">${'★'.repeat(t.rating || 5)}</span>
+              <span class="text-[10px] text-blue-400 font-bold">${t.spkCode || 'Admin'}</span>
+            </div>
+            <p class="text-xs text-zinc-300 mt-2">"${t.comment}"</p>
+            <p class="font-bold text-xs text-white mt-3">${t.name}</p>
+            <p class="text-[11px] text-zinc-400">${t.bike}</p>
+          </div>
+          <button type="button" onclick="deleteTestimonial('${t.id}')" class="w-full py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-semibold">Hapus Ulasan</button>
+        </div>
+      `).join(''));
+    }
+
+    function deleteTestimonial(id) {
+      askConfirm('Hapus Ulasan', 'Hapus ulasan pelanggan ini?', () => {
+        dbState.testimonials = dbState.testimonials.filter(t => t.id !== id);
+        saveDB();
+        renderTestimonialsUI();
+        showToast('Ulasan berhasil dihapus.');
+      });
+    }
+
+    function checkSpkForReview() {
+      const code = (document.getElementById('revSpkCode')?.value || '').trim().toUpperCase();
+      const ratingEl = document.getElementById('revRating');
+      const commentEl = document.getElementById('revComment');
+      const btnEl = document.getElementById('revSubmitBtn');
+      const boxEl = document.getElementById('revVerifiedIdentityBox');
+
+      if (!code) {
+        setText('revSpkStatusMsg', 'Masukkan Nomor SPK untuk membuka kolom ulasan.');
+        boxEl?.classList.add('hidden');
+        if (ratingEl) ratingEl.disabled = true;
+        if (commentEl) commentEl.disabled = true;
+        if (btnEl) btnEl.disabled = true;
+        return;
+      }
+
+      const found = (dbState.spkRequests || []).find(s => (s.code || '').toUpperCase() === code);
+      if (found) {
+        setText('revSpkStatusMsg', 'Nomor SPK ditemukan di data bengkel.');
+        boxEl?.classList.remove('hidden');
+        setText('revVerifiedDetailText', `${found.customerName} • ${found.bikeModel} (${found.serviceName})`);
+        if (ratingEl) ratingEl.disabled = false;
+        if (commentEl) commentEl.disabled = false;
+        if (btnEl) btnEl.disabled = false;
+      } else {
+        setText('revSpkStatusMsg', 'Nomor SPK tidak ditemukan di sistem SPK Admin.');
+        boxEl?.classList.add('hidden');
+        if (ratingEl) ratingEl.disabled = true;
+        if (commentEl) commentEl.disabled = true;
+        if (btnEl) btnEl.disabled = true;
+      }
+    }
+
+    // =========================================================================
+    // RENDER CONSULTATIONS & NOTIFICATIONS
+    // =========================================================================
+    function renderConsultationsUI() {
+      const list = dbState.consultations || [];
+      const pendingCount = list.filter(c => !c.reply).length;
+      setText('badgePendingConsult', String(pendingCount));
+
+      const filtered = activeConsultFilter === 'answered' ? list.filter(c => c.reply) : list;
+
+      setHtml('publicConsultationList', filtered.map(c => `
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-blue-600/20 text-blue-400 font-bold text-xs flex items-center justify-center">
+                ${(c.name || 'U').charAt(0).toUpperCase()}
+              </div>
+              <div>
+                <p class="font-bold text-sm text-white">${c.name}</p>
+                <p class="text-[11px] text-blue-400">${c.bike} • ${c.topic}</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${c.reply ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-400 border border-amber-500/30'}">
+              ${c.reply ? 'Dijawab Mekanik' : 'Menunggu Jawaban'}
+            </span>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 leading-relaxed">
+            "${c.question}"
+          </div>
+
+          ${c.reply ? `
+            <div class="p-3.5 rounded-xl bg-blue-600/10 border border-blue-500/30 space-y-1">
+              <p class="text-[11px] font-bold text-blue-400 flex items-center gap-1.5">
+                <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
+                <span>Jawaban Mekanik ${dbState.settings.brandName}</span>
+              </p>
+              <p class="text-xs text-zinc-200 leading-relaxed">${c.reply}</p>
+            </div>
+          ` : ''}
+
+          ${(c.replies || []).map(r => `
+            <div class="pl-4 border-l-2 border-zinc-700 text-xs space-y-0.5">
+              <p class="font-bold text-zinc-300">${r.author}</p>
+              <p class="text-zinc-400">${r.text}</p>
+            </div>
+          `).join('')}
+
+          <form onsubmit="addPublicDiscussionReply(event, '${c.id}')" class="flex gap-2 pt-1">
+            <input type="text" id="replyAuthor-${c.id}" placeholder="Nama Anda" required class="w-28 sm:w-32 px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">
+            <input type="text" id="replyText-${c.id}" placeholder="Tambahkan diskusi lanjutan..." required class="flex-1 px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">
+            <button type="submit" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-blue-600 text-white text-xs font-semibold transition">Balas</button>
+          </form>
+        </div>
+      `).join('') || `<p class="text-xs text-zinc-500 text-center py-6">Belum ada topik diskusi pada filter ini.</p>`);
+
+      setHtml('adminConsultationsList', list.map(c => `
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-bold text-white text-sm">${c.name}</span>
+              <span class="text-xs text-blue-400 ml-2">(${c.bike} • ${c.topic})</span>
+              <span class="text-[11px] text-zinc-500 block">${c.createdAt || ''}</span>
+            </div>
+            <button type="button" onclick="deleteConsultation('${c.id}')" class="px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-semibold">Hapus</button>
+          </div>
+          <p class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200">${c.question}</p>
+          <form onsubmit="submitAdminConsultReply(event, '${c.id}')" class="space-y-2">
+            <label class="block text-[11px] font-bold text-blue-400">Jawaban Resmi Mekanik / Admin:</label>
+            <textarea id="adminReplyInput-${c.id}" rows="2" required placeholder="Tulis jawaban teknis untuk pelanggan..." class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">${c.reply || ''}</textarea>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">Simpan & Tampilkan di Beranda</button>
+          </form>
+        </div>
+      `).join('') || `<p class="text-xs text-zinc-500">Belum ada konsultasi pelanggan masuk.</p>`);
+    }
+
+    function filterPublicConsultations(mode) {
+      activeConsultFilter = mode;
+      const btnAns = document.getElementById('btnConsultAnswered');
+      const btnAll = document.getElementById('btnConsultAll');
+      if (mode === 'answered') {
+        btnAns?.classList.add('bg-blue-600', 'text-white');
+        btnAns?.classList.remove('bg-zinc-900', 'border', 'border-zinc-800', 'text-zinc-300');
+        btnAll?.classList.remove('bg-blue-600', 'text-white');
+        btnAll?.classList.add('bg-zinc-900', 'border', 'border-zinc-800', 'text-zinc-300');
+      } else {
+        btnAll?.classList.add('bg-blue-600', 'text-white');
+        btnAll?.classList.remove('bg-zinc-900', 'border', 'border-zinc-800', 'text-zinc-300');
+        btnAns?.classList.remove('bg-blue-600', 'text-white');
+        btnAns?.classList.add('bg-zinc-900', 'border', 'border-zinc-800', 'text-zinc-300');
+      }
+      renderConsultationsUI();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function addPublicDiscussionReply(e, id) {
+      e.preventDefault();
+      const author = document.getElementById(`replyAuthor-${id}`)?.value.trim();
+      const text = document.getElementById(`replyText-${id}`)?.value.trim();
+      if (!author || !text) return;
+      const item = dbState.consultations.find(c => c.id === id);
+      if (!item) return;
+      if (!Array.isArray(item.replies)) item.replies = [];
+      item.replies.push({ author, text });
+      saveDB();
+      renderConsultationsUI();
+      if (window.lucide) lucide.createIcons();
+      showToast('Balasan diskusi ditambahkan.');
+    }
+
+    function submitAdminConsultReply(e, id) {
+      e.preventDefault();
+      const val = document.getElementById(`adminReplyInput-${id}`)?.value.trim();
+      const item = dbState.consultations.find(c => c.id === id);
+      if (!item || !val) return;
+      item.reply = val;
+      item.repliedAt = new Date().toISOString().slice(0, 10);
+      saveDB();
+      renderConsultationsUI();
+      if (window.lucide) lucide.createIcons();
+      showToast('Jawaban konsultasi disimpan dan tampil di beranda!');
+    }
+
+    function deleteConsultation(id) {
+      askConfirm('Hapus Diskusi', 'Hapus topik konsultasi ini?', () => {
+        dbState.consultations = dbState.consultations.filter(c => c.id !== id);
+        saveDB();
+        renderConsultationsUI();
+        showToast('Topik konsultasi dihapus.');
+      });
+    }
+
+    function pushAdminNotification(type, targetTab, title, desc) {
+      if (!Array.isArray(dbState.notifications)) dbState.notifications = [];
+      dbState.notifications.unshift({
+        id: 'notif-' + Date.now(),
+        type,
+        targetTab,
+        title,
+        desc,
+        time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+        read: false
+      });
+    }
+
+    function renderNotificationsUI() {
+      const notifs = dbState.notifications || [];
+      const unread = notifs.filter(n => !n.read).length;
+      const badge = document.getElementById('adminBellBadge');
+      if (badge) {
+        if (unread > 0) {
+          badge.classList.remove('hidden');
+          badge.textContent = String(unread);
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+
+      setHtml('adminNotifList', notifs.map(n => `
+        <button type="button" onclick="openNotificationItem('${n.id}')" class="w-full text-left px-4 py-3 hover:bg-zinc-800/80 transition flex items-start gap-2.5 ${n.read ? 'opacity-65' : 'bg-blue-600/5'}">
+          <span class="w-2 h-2 rounded-full mt-1.5 shrink-0 ${n.read ? 'bg-zinc-600' : 'bg-blue-500'}"></span>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold text-white truncate">${n.title}</p>
+            <p class="text-[11px] text-zinc-400 truncate">${n.desc}</p>
+            <span class="text-[10px] text-zinc-500">${n.time}</span>
+          </div>
+        </button>
+      `).join('') || `<p class="p-4 text-xs text-zinc-500 text-center">Belum ada notifikasi baru.</p>`);
+    }
+
+    function toggleNotifDropdown() {
+      document.getElementById('adminNotifDropdown')?.classList.toggle('hidden');
+    }
+
+    function openNotificationItem(id) {
+      const n = (dbState.notifications || []).find(x => x.id === id);
+      if (n) {
+        n.read = true;
+        saveDB();
+        renderNotificationsUI();
+        switchAdminTab(n.targetTab || 'spk');
+      }
+      document.getElementById('adminNotifDropdown')?.classList.add('hidden');
+    }
+
+    function markAllNotifsRead() {
+      (dbState.notifications || []).forEach(n => n.read = true);
+      saveDB();
+      renderNotificationsUI();
+    }
+
+    // =========================================================================
+    // RENDER ADMIN SPK, STATISTIK, PRINT THERMAL & PDF
+    // =========================================================================
+    function renderAdminSpkUI() {
+      const allSpk = dbState.spkRequests || [];
+      const filter = document.getElementById('adminSpkFilter')?.value || 'ALL';
+      const filtered = filter === 'ALL' ? allSpk : allSpk.filter(s => s.status === filter);
+
+      const activeCount = allSpk.filter(s => s.status !== 'Selesai').length;
+      const doneCount = allSpk.filter(s => s.status === 'Selesai').length;
+
+      setText('badgePendingSpk', String(activeCount));
+      setText('statTotalSpk', String(allSpk.length));
+      setText('statActiveSpk', String(activeCount));
+      setText('statDoneSpk', String(doneCount));
+      setText('statTotalConsult', String((dbState.consultations || []).length));
+      setText('statTotalMechanics', String((dbState.mechanics || []).length));
+
+      // Statistik Bar Status
+      const statuses = ['Menunggu Konfirmasi', 'Dalam Pengerjaan', 'Finishing / Setting', 'Selesai'];
+      const total = Math.max(allSpk.length, 1);
+      setHtml('adminStatusBars', statuses.map(st => {
+        const count = allSpk.filter(s => s.status === st).length;
+        const pct = Math.round((count / total) * 100);
+        return `
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-zinc-300">${st}</span>
+              <span class="font-bold text-white">${count} unit (${pct}%)</span>
+            </div>
+            <div class="h-2 rounded-full bg-zinc-950 overflow-hidden">
+              <div class="h-full bg-blue-600 rounded-full" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join(''));
+
+      // Statistik Bar Layanan
+      const srvCounts = {};
+      allSpk.forEach(s => {
+        srvCounts[s.serviceName] = (srvCounts[s.serviceName] || 0) + 1;
+      });
+      const topSrvs = Object.entries(srvCounts).sort((a, b) => b[1] - a[1]).slice(0, 4);
+      setHtml('adminServiceBars', topSrvs.map(([name, count]) => {
+        const pct = Math.round((count / total) * 100);
+        return `
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-zinc-300 truncate pr-2">${name}</span>
+              <span class="font-bold text-sky-400 shrink-0">${count} SPK</span>
+            </div>
+            <div class="h-2 rounded-full bg-zinc-950 overflow-hidden">
+              <div class="h-full bg-sky-500 rounded-full" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('') || `<p class="text-xs text-zinc-500">Belum ada data statistik layanan.</p>`);
+
+      const mechanics = dbState.mechanics || [];
+
+      setHtml('adminSpkList', filtered.map(spk => `
+        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-zinc-800">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-lg bg-blue-600/20 border border-blue-500/30 text-blue-400 font-bold text-xs">${spk.code}</span>
+                <h3 class="font-bold text-lg text-white">${spk.customerName}</h3>
+                <span class="text-xs text-zinc-400">(${spk.customerPhone})</span>
+              </div>
+              <p class="text-xs text-zinc-400 mt-1">
+                Motor: <strong class="text-zinc-200">${spk.bikeModel}</strong> • Plat: <strong class="text-zinc-200">${spk.plateNumber}</strong> • Rencana Masuk: <strong class="text-zinc-200">${spk.bookingDate}</strong>
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="printSpkThermal('${spk.id}')" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white flex items-center gap-1.5">
+                <i data-lucide="receipt" class="w-3.5 h-3.5 text-amber-400"></i>
+                <span>Print Termal</span>
+              </button>
+              <button type="button" onclick="printSpkPdf('${spk.id}')" class="px-3 py-2 rounded-xl bg-blue-600/15 hover:bg-blue-600/25 border border-blue-500/30 text-xs font-semibold text-blue-400 flex items-center gap-1.5">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                <span>Cetak PDF</span>
+              </button>
+              <select onchange="updateSpkStatus('${spk.id}', this.value)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-xs font-bold text-white">
+                ${['Menunggu Konfirmasi', 'Dalam Pengerjaan', 'Finishing / Setting', 'Selesai'].map(st => `
+                  <option value="${st}" ${spk.status === st ? 'selected' : ''}>${st}</option>
+                `).join('')}
+              </select>
+              <button type="button" onclick="deleteSpk('${spk.id}')" class="p-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400" title="Hapus SPK">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <div class="lg:col-span-8 space-y-2.5 text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <p class="text-zinc-400">Layanan: <strong class="text-blue-400">${spk.serviceName}</strong></p>
+                <p class="text-zinc-400">Metode Bayar: <strong class="text-zinc-200">${spk.paymentMethod || '-'}</strong></p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="text-zinc-400 font-semibold">Mekanik Penanggung Jawab:</label>
+                <select onchange="assignSpkMechanic('${spk.id}', this.value)" class="px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-sky-400 font-semibold">
+                  <option value="">-- Pilih Mekanik --</option>
+                  ${mechanics.map(m => `<option value="${m.id}" ${spk.mechanicId === m.id ? 'selected' : ''}>${m.name} (${m.specialty})</option>`).join('')}
+                </select>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-zinc-950 border border-zinc-800">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 block mb-1">Keluhan / Permintaan Spek:</span>
+                <p class="text-zinc-200 leading-relaxed">${spk.notes}</p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4">
+              ${spk.photoUrl ? `
+                <span class="text-[11px] text-zinc-400 block mb-1">Foto Motor:</span>
+                <div class="h-32 rounded-2xl bg-zinc-950 border border-zinc-800 overflow-hidden flex items-center justify-center p-1">
+                  <img src="${spk.photoUrl}" alt="Foto Unit SPK" class="w-full h-full object-contain rounded-xl">
+                </div>
+              ` : `<div class="h-24 rounded-2xl bg-zinc-950 border border-dashed border-zinc-800 flex items-center justify-center text-[11px] text-zinc-500">Tanpa Lampiran Foto</div>`}
+            </div>
+          </div>
+        </div>
+      `).join('') || `<p class="text-xs text-zinc-500 text-center py-8">Belum ada data SPK pada filter status ini.</p>`);
+    }
+
+    function updateSpkStatus(id, newStatus) {
+      const spk = dbState.spkRequests.find(s => s.id === id);
+      if (!spk) return;
+      spk.status = newStatus;
+      saveDB();
+      renderAdminSpkUI();
+      if (window.lucide) lucide.createIcons();
+      showToast(`Status ${spk.code} diperbarui menjadi "${newStatus}".`);
+    }
+
+    function assignSpkMechanic(spkId, mechanicId) {
+      const spk = dbState.spkRequests.find(s => s.id === spkId);
+      if (!spk) return;
+      const mec = (dbState.mechanics || []).find(m => m.id === mechanicId);
+      spk.mechanicId = mechanicId;
+      spk.mechanicName = mec ? mec.name : '';
+      saveDB();
+      showToast(mec ? `Mekanik ${mec.name} ditugaskan ke ${spk.code}.` : `Penugasan mekanik pada ${spk.code} dikosongkan.`);
+    }
+
+    function deleteSpk(id) {
+      askConfirm('Hapus Data SPK', 'Apakah Anda yakin ingin menghapus data SPK ini?', () => {
+        dbState.spkRequests = dbState.spkRequests.filter(s => s.id !== id);
+        saveDB();
+        renderAdminSpkUI();
+        if (window.lucide) lucide.createIcons();
+        showToast('Data SPK berhasil dihapus.');
+      });
+    }
+
+    function trackCustomerSpk() {
+      const q = (document.getElementById('trackSpkInput')?.value || '').trim().toLowerCase();
+      const box = document.getElementById('trackSpkResult');
+      if (!box) return;
+      if (!q) {
+        showToast('Masukkan Kode SPK atau nomor HP Anda.', 'warning');
+        return;
+      }
+      const found = (dbState.spkRequests || []).find(s =>
+        (s.code || '').toLowerCase() === q || (s.customerPhone || '').toLowerCase().includes(q)
+      );
+      box.classList.remove('hidden');
+      if (!found) {
+        box.innerHTML = `<div class="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300">Data SPK tidak ditemukan. Periksa kembali Kode SPK Anda.</div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="p-4 rounded-2xl bg-zinc-950 border border-blue-500/30 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-blue-400">${found.code}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-bold">${found.status}</span>
+          </div>
+          <p class="text-white font-bold">${found.customerName} — ${found.bikeModel} (${found.plateNumber})</p>
+          <p class="text-zinc-400">Layanan: <strong class="text-zinc-200">${found.serviceName}</strong></p>
+          ${found.mechanicName ? `<p class="text-zinc-400">Mekanik: <strong class="text-sky-400">${found.mechanicName}</strong></p>` : ''}
+        </div>
+      `;
+    }
+
+    function sendSpkToWhatsappDirect() {
+      const name = document.getElementById('spkCustomerName')?.value.trim() || '-';
+      const bike = document.getElementById('spkBikeModel')?.value.trim() || '-';
+      const plate = document.getElementById('spkPlateNumber')?.value.trim() || '-';
+      const srv = document.getElementById('spkServiceSelect')?.value || '-';
+      const notes = document.getElementById('spkNotes')?.value.trim() || '-';
+      const wa = (dbState.settings.whatsapp || '6282325445743').replace(/[^0-9]/g, '');
+      const text = encodeURIComponent(
+        `Halo ${dbState.settings.brandName}, saya ingin Booking Servis / SPK:\n` +
+        `• Nama: ${name}\n• Motor: ${bike} (${plate})\n• Layanan: ${srv}\n• Keluhan/Spek: ${notes}`
+      );
+      window.open(`https://wa.me/${wa}?text=${text}`, '_blank');
+    }
+
+    function openPrintWindow(htmlContent) {
+      const win = window.open('', '_blank', 'width=900,height=750');
+      if (!win) {
+        showToast('Pop-up diblokir browser. Izinkan pop-up untuk mencetak.', 'warning');
+        return;
+      }
+      win.document.open();
+      win.document.write(htmlContent);
+      win.document.close();
+      win.focus();
+      setTimeout(() => win.print(), 350);
+    }
+
+    function printSpkThermal(id) {
+      const spk = dbState.spkRequests.find(s => s.id === id);
+      if (!spk) return;
+      const s = dbState.settings;
+      const html = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>Struk Termal ${spk.code}</title>
+          <style>
+            @page { margin: 4mm; size: 58mm auto; }
+            body { font-family: 'Courier New', monospace; font-size: 11px; color: #000; width: 54mm; margin: 0 auto; }
+            .center { text-align: center; }
+            .bold { font-weight: bold; }
+            .line { border-top: 1px dashed #000; margin: 6px 0; }
+            .box { border: 1px solid #000; padding: 4px; text-align: center; font-size: 14px; font-weight: bold; margin: 6px 0; }
+          </style>
+        </head>
+        <body>
+          <div class="center bold">${s.brandName}</div>
+          <div class="center" style="font-size:9px;">${s.address}</div>
+          <div class="center" style="font-size:9px;">WA: +${s.whatsapp}</div>
+          <div class="line"></div>
+          <div class="box">${spk.code}</div>
+          <div>Tgl Masuk : ${spk.bookingDate}</div>
+          <div>Pelanggan : ${spk.customerName}</div>
+          <div>No. HP    : ${spk.customerPhone}</div>
+          <div>Motor     : ${spk.bikeModel}</div>
+          <div>Plat No   : ${spk.plateNumber}</div>
+          <div>Mekanik   : ${spk.mechanicName || '-'}</div>
+          <div class="line"></div>
+          <div class="bold">LAYANAN:</div>
+          <div>${spk.serviceName}</div>
+          <div class="bold" style="margin-top:4px;">KELUHAN / SPEK:</div>
+          <div>${spk.notes}</div>
+          <div class="line"></div>
+          <div class="center" style="font-size:9px;">Simpan struk ini sebagai bukti SPK & ulasan layanan.</div>
+        </body>
+        </html>
+      `;
+      openPrintWindow(html);
+    }
+
+    function printSpkPdf(id) {
+      const spk = dbState.spkRequests.find(s => s.id === id);
+      if (!spk) return;
+      const s = dbState.settings;
+      const html = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>Dokumen SPK ${spk.code}</title>
+          <style>
+            body { font-family: Arial, sans-serif; padding: 24px; color: #111; font-size: 13px; }
+            .header { border-bottom: 2px solid #1d4ed8; padding-bottom: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+            .title { font-size: 20px; font-weight: bold; color: #1d4ed8; }
+            .code-box { border: 2px solid #1d4ed8; padding: 6px 14px; font-weight: bold; font-size: 16px; border-radius: 6px; }
+            table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+            th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+            th { background: #f1f5f9; width: 28%; }
+            .sign { margin-top: 45px; display: flex; justify-content: space-between; text-align: center; }
+            .sign div { width: 30%; }
+            .sign-line { margin-top: 55px; border-top: 1px solid #333; padding-top: 4px; }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <div>
+              <div class="title">${s.brandName}</div>
+              <div>${s.address}</div>
+              <div>Telp / WhatsApp: +${s.whatsapp}</div>
+            </div>
+            <div class="code-box">${spk.code}</div>
+          </div>
+          <h3 style="margin:0;">SURAT PERINTAH KERJA (SPK) BENGKEL MOTOR</h3>
+          <table>
+            <tr><th>Nama Pelanggan</th><td>${spk.customerName} (${spk.customerPhone})</td></tr>
+            <tr><th>Unit Motor & Plat</th><td>${spk.bikeModel} — <strong>${spk.plateNumber}</strong></td></tr>
+            <tr><th>Tanggal Masuk</th><td>${spk.bookingDate}</td></tr>
+            <tr><th>Jenis Layanan</th><td><strong>${spk.serviceName}</strong></td></tr>
+            <tr><th>Mekanik Bertugas</th><td>${spk.mechanicName || 'Belum ditentukan'}</td></tr>
+            <tr><th>Status Pengerjaan</th><td>${spk.status}</td></tr>
+            <tr><th>Metode Pembayaran</th><td>${spk.paymentMethod || '-'}</td></tr>
+            <tr><th>Keluhan & Permintaan Spek</th><td>${spk.notes}</td></tr>
+          </table>
+          ${spk.photoUrl ? `<div style="margin-top:16px;"><strong>Dokumentasi Unit Masuk:</strong><br><img src="${spk.photoUrl}" style="max-height:180px; margin-top:6px; border:1px solid #ccc; border-radius:8px;"></div>` : ''}
+          <div class="sign">
+            <div>Pemilik Motor<div class="sign-line">${spk.customerName}</div></div>
+            <div>Mekanik Penanggung Jawab<div class="sign-line">${spk.mechanicName || 'Mekanik BCM 64'}</div></div>
+            <div>Admin Workshop<div class="sign-line">${s.brandName}</div></div>
+          </div>
+        </body>
+        </html>
+      `;
+      openPrintWindow(html);
+    }
+
+    function printAdminReportPdf() {
+      const period = document.getElementById('reportPeriodSelect')?.value || 'ALL';
+      const today = new Date().toISOString().slice(0, 10);
+      const monthPrefix = today.slice(0, 7);
+
+      let list = [...(dbState.spkRequests || [])];
+      let label = 'Semua Periode';
+      if (period === 'TODAY') {
+        list = list.filter(s => s.bookingDate === today);
+        label = `Hari Ini (${today})`;
+      } else if (period === 'MONTH') {
+        list = list.filter(s => (s.bookingDate || '').startsWith(monthPrefix));
+        label = `Bulan Ini (${monthPrefix})`;
+      }
+
+      const s = dbState.settings;
+      const html = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>Laporan Daftar SPK - ${s.brandName}</title>
+          <style>
+            body { font-family: Arial, sans-serif; padding: 24px; color: #111; font-size: 12px; }
+            .header { border-bottom: 2px solid #1d4ed8; padding-bottom: 10px; margin-bottom: 16px; }
+            .title { font-size: 19px; font-weight: bold; color: #1d4ed8; }
+            table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+            th, td { border: 1px solid #cbd5e1; padding: 7px 8px; text-align: left; }
+            th { background: #1d4ed8; color: #fff; }
+            tr:nth-child(even) { background: #f8fafc; }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <div class="title">LAPORAN DAFTAR SURAT PERINTAH KERJA (SPK) — ${s.brandName}</div>
+            <div>${s.address} | WA: +${s.whatsapp}</div>
+            <div style="margin-top:4px;"><strong>Periode:</strong> ${label} • <strong>Total SPK Terdaftar:</strong> ${list.length} Unit</div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Kode SPK</th>
+                <th>Tanggal</th>
+                <th>Pelanggan</th>
+                <th>Motor & Plat</th>
+                <th>Layanan</th>
+                <th>Mekanik</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map((item, idx) => `
+                <tr>
+                  <td>${idx + 1}</td>
+                  <td><strong>${item.code}</strong></td>
+                  <td>${item.bookingDate}</td>
+                  <td>${item.customerName}<br><small>${item.customerPhone}</small></td>
+                  <td>${item.bikeModel}<br><strong>${item.plateNumber}</strong></td>
+                  <td>${item.serviceName}</td>
+                  <td>${item.mechanicName || '-'}</td>
+                  <td>${item.status}</td>
+                </tr>
+              `).join('') || `<tr><td colspan="8" style="text-align:center;">Tidak ada data SPK pada periode ini.</td></tr>`}
+            </tbody>
+          </table>
+        </body>
+        </html>
+      `;
+      openPrintWindow(html);
+    }
+
+    // =========================================================================
+    // BACKUP & RESTORE
+    // =========================================================================
+    function exportDatabaseJson() {
+      const blob = new Blob([JSON.stringify(dbState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup-bcm64-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File backup JSON berhasil diunduh.');
+    }
+
+    function resetDefaultDatabase() {
+      askConfirm('Reset Database Default', 'Semua data SPK, mekanik, layanan, dan pengaturan akan dikembalikan ke awal. Lanjutkan?', () => {
+        dbState = getDefaultDatabase();
+        saveDB();
+        renderAllUI();
+        showToast('Database dikembalikan ke pengaturan awal.');
+      });
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    function initEventListeners() {
+      // Login Admin
+      bindSubmit('adminLoginForm', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('adminUsernameInput')?.value.trim();
+        const p = document.getElementById('adminPasswordInput')?.value.trim();
+        if (u === 'admin' && p === 'admin123') {
+          sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
+          switchToAdmin();
+          showToast('Selamat datang kembali, Admin BCM 64!');
+        } else {
+          showToast('Username atau password salah (Default: admin / admin123).', 'error');
+        }
+      });
+
+      // Preview foto SPK publik
+      const spkPhotoInput = document.getElementById('spkPhotoInput');
+      if (spkPhotoInput) {
+        spkPhotoInput.addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const compressed = await compressImageFile(file, 900, 0.8);
+          const prevBox = document.getElementById('spkPhotoPreviewBox');
+          const prevImg = document.getElementById('spkPhotoPreviewImg');
+          if (prevImg) prevImg.src = compressed;
+          prevBox?.classList.remove('hidden');
+        });
+      }
+
+      // Submit SPK Pengunjung
+      bindSubmit('publicSpkForm', async (e) => {
+        e.preventDefault();
+        const fileInput = document.getElementById('spkPhotoInput');
+        let photoUrl = '';
+        if (fileInput?.files?.[0]) {
+          photoUrl = await compressImageFile(fileInput.files[0], 900, 0.8);
+        }
+
+        const nextNum = 6401 + (dbState.spkRequests || []).length;
+        const spkCode = `SPK-${nextNum}`;
+        const newSpk = {
+          id: 'spk-' + Date.now(),
+          code: spkCode,
+          customerName: document.getElementById('spkCustomerName').value.trim(),
+          customerPhone: document.getElementById('spkCustomerPhone').value.trim(),
+          bikeModel: document.getElementById('spkBikeModel').value.trim(),
+          plateNumber: document.getElementById('spkPlateNumber').value.trim().toUpperCase(),
+          bookingDate: document.getElementById('spkBookingDate').value,
+          serviceName: document.getElementById('spkServiceSelect').value,
+          paymentMethod: document.getElementById('spkPaymentSelect').value,
+          notes: document.getElementById('spkNotes').value.trim(),
+          mechanicId: '',
+          mechanicName: '',
+          photoUrl,
+          status: 'Menunggu Konfirmasi',
+          createdAt: new Date().toLocaleString('id-ID')
+        };
+
+        dbState.spkRequests.unshift(newSpk);
+        if (photoUrl) {
+          dbState.gallery.unshift({
+            id: 'gal-' + Date.now(),
+            title: `${newSpk.bikeModel} (${spkCode})`,
+            caption: newSpk.serviceName,
+            imageUrl: photoUrl,
+            date: newSpk.bookingDate
+          });
+        }
+        pushAdminNotification('SPK', 'spk', `SPK Baru: ${spkCode} (${newSpk.customerName})`, `${newSpk.bikeModel} • ${newSpk.serviceName}`);
+        saveDB();
+        renderAllUI();
+
+        document.getElementById('publicSpkForm').reset();
+        document.getElementById('spkPhotoPreviewBox')?.classList.add('hidden');
+        setText('receiptSpkCode', spkCode);
+        document.getElementById('spkSuccessReceipt')?.classList.remove('hidden');
+        showToast(`SPK ${spkCode} berhasil dikirim ke Admin Bengkel!`);
+      });
+
+      // Submit Konsultasi Publik
+      bindSubmit('publicConsultationForm', (e) => {
+        e.preventDefault();
+        const item = {
+          id: 'cons-' + Date.now(),
+          name: document.getElementById('consultName').value.trim(),
+          bike: document.getElementById('consultBike').value.trim(),
+          topic: document.getElementById('consultTopic').value,
+          question: document.getElementById('consultQuestion').value.trim(),
+          reply: '',
+          replies: [],
+          createdAt: new Date().toLocaleString('id-ID')
+        };
+        dbState.consultations.unshift(item);
+        pushAdminNotification('CONSULT', 'consultations', `Konsultasi Baru: ${item.name}`, `${item.bike} • ${item.topic}`);
+        saveDB();
+        document.getElementById('publicConsultationForm').reset();
+        filterPublicConsultations('all');
+        renderNotificationsUI();
+        showToast('Pertanyaan konsultasi terkirim! Mekanik admin akan segera menjawab.');
+      });
+
+      // Submit Ulasan Berbasis Nomor SPK
+      bindSubmit('publicVerifiedReviewForm', (e) => {
+        e.preventDefault();
+        const code = document.getElementById('revSpkCode').value.trim().toUpperCase();
+        const spk = (dbState.spkRequests || []).find(s => (s.code || '').toUpperCase() === code);
+        if (!spk) {
+          showToast('Nomor SPK tidak valid atau tidak terdaftar di sistem SPK Admin!', 'error');
+          return;
+        }
+        dbState.testimonials.unshift({
+          id: 'testi-' + Date.now(),
+          spkCode: spk.code,
+          name: spk.customerName,
+          bike: `${spk.bikeModel} — ${spk.serviceName}`,
+          rating: parseInt(document.getElementById('revRating').value, 10) || 5,
+          comment: document.getElementById('revComment').value.trim()
+        });
+        saveDB();
+        document.getElementById('publicVerifiedReviewForm').reset();
+        checkSpkForReview();
+        renderTestimonialsUI();
+        showToast('Terima kasih! Ulasan terverifikasi Anda berhasil ditampilkan.');
+      });
+
+      // CRUD Mekanik Admin
+      const mecPhotoFile = document.getElementById('mecPhotoFile');
+      if (mecPhotoFile) {
+        mecPhotoFile.addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const compressed = await compressImageFile(file, 800, 0.82);
+          setVal('mecPhotoData', compressed);
+          const prev = document.getElementById('mecPhotoPreview');
+          if (prev) {
+            prev.classList.remove('hidden');
+            prev.querySelector('img').src = compressed;
+          }
+        });
+      }
+
+      bindSubmit('mechanicForm', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('mecId').value;
+        const payload = {
+          id: id || ('mec-' + Date.now()),
+          name: document.getElementById('mecName').value.trim(),
+          specialty: document.getElementById('mecSpecialty').value.trim(),
+          experience: document.getElementById('mecExperience').value.trim(),
+          phone: document.getElementById('mecPhone').value.trim(),
+          status: document.getElementById('mecStatus').value,
+          bio: document.getElementById('mecBio').value.trim(),
+          photoUrl: document.getElementById('mecPhotoData').value
+        };
+        if (id) {
+          const idx = dbState.mechanics.findIndex(m => m.id === id);
+          if (idx !== -1) dbState.mechanics[idx] = payload;
+        } else {
+          dbState.mechanics.unshift(payload);
+        }
+        saveDB();
+        resetMechanicForm();
+        renderMechanicsUI();
+        renderAdminSpkUI();
+        if (window.lucide) lucide.createIcons();
+        showToast('Data mekanik berhasil disimpan!');
+      });
+
+      // CRUD Layanan Admin
+      const srvPhotoFile = document.getElementById('srvPhotoFile');
+      if (srvPhotoFile) {
+        srvPhotoFile.addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          setVal('srvPhotoData', await compressImageFile(file, 900, 0.82));
+        });
+      }
+
+      bindSubmit('serviceForm', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('srvId').value;
+        const feats = document.getElementById('srvFeatures').value.split(',').map(x => x.trim()).filter(Boolean);
+        const payload = {
+          id: id || ('srv-' + Date.now()),
+          name: document.getElementById('srvName').value.trim(),
+          category: document.getElementById('srvCategory').value.trim(),
+          price: document.getElementById('srvPrice').value.trim(),
+          customPart: !!document.getElementById('srvCustomPart')?.checked,
+          description: document.getElementById('srvDesc').value.trim(),
+          features: feats.length ? feats : ['Pengerjaan Presisi', 'Dokumentasi SPK'],
+          imageUrl: document.getElementById('srvPhotoData').value
+        };
+        if (id) {
+          const idx = dbState.services.findIndex(s => s.id === id);
+          if (idx !== -1) dbState.services[idx] = payload;
+        } else {
+          dbState.services.unshift(payload);
+        }
+        saveDB();
+        resetServiceForm();
+        renderServicesUI();
+        if (window.lucide) lucide.createIcons();
+        showToast('Data layanan berhasil disimpan!');
+      });
+
+      // Galeri Admin
+      bindSubmit('galleryForm', async (e) => {
+        e.preventDefault();
+        const file = document.getElementById('galPhotoFile')?.files?.[0];
+        if (!file) return;
+        const imageUrl = await compressImageFile(file, 900, 0.82);
+        dbState.gallery.unshift({
+          id: 'gal-' + Date.now(),
+          title: document.getElementById('galTitle').value.trim(),
+          caption: document.getElementById('galCaption').value.trim(),
+          imageUrl,
+          date: new Date().toISOString().slice(0, 10)
+        });
+        saveDB();
+        document.getElementById('galleryForm').reset();
+        renderGalleryUI();
+        showToast('Foto baru ditambahkan ke galeri!');
+      });
+
+      // Rekening & QRIS Admin
+      bindSubmit('paymentForm', async (e) => {
+        e.preventDefault();
+        const type = document.getElementById('payType').value;
+        let qrisUrl = '';
+        if (type === 'QRIS' && document.getElementById('payQrisFile')?.files?.[0]) {
+          qrisUrl = await compressImageFile(document.getElementById('payQrisFile').files[0], 700, 0.9);
+        }
+        dbState.payments.push({
+          id: 'pay-' + Date.now(),
+          type,
+          provider: document.getElementById('payProvider').value.trim(),
+          accountNumber: document.getElementById('payAccountNumber').value.trim(),
+          accountHolder: document.getElementById('payAccountHolder').value.trim(),
+          qrisUrl
+        });
+        saveDB();
+        document.getElementById('paymentForm').reset();
+        togglePayTypeFields();
+        renderPaymentsUI();
+        showToast('Metode pembayaran ditambahkan!');
+      });
+
+      // Banner Admin
+      const banPhotoFile = document.getElementById('banPhotoFile');
+      if (banPhotoFile) {
+        banPhotoFile.addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          setVal('banPhotoData', await compressImageFile(file, 1000, 0.85));
+        });
+      }
+
+      bindSubmit('bannerForm', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('banId').value;
+        const payload = {
+          id: id || ('ban-' + Date.now()),
+          title: document.getElementById('banTitle').value.trim(),
+          subtitle: document.getElementById('banSubtitle').value.trim(),
+          imageUrl: document.getElementById('banPhotoData').value || 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1000&q=80',
+          active: !!document.getElementById('banActive')?.checked
+        };
+        if (id) {
+          const idx = dbState.banners.findIndex(b => b.id === id);
+          if (idx !== -1) dbState.banners[idx] = payload;
+        } else {
+          dbState.banners.unshift(payload);
+        }
+        saveDB();
+        resetBannerForm();
+        renderBannersUI();
+        if (window.lucide) lucide.createIcons();
+        showToast('Banner promo berhasil disimpan!');
+      });
+
+      // Testimoni Admin
+      bindSubmit('testimonialForm', (e) => {
+        e.preventDefault();
+        dbState.testimonials.unshift({
+          id: 'testi-' + Date.now(),
+          spkCode: 'Verified',
+          name: document.getElementById('testiName').value.trim(),
+          bike: document.getElementById('testiBike').value.trim(),
+          rating: parseInt(document.getElementById('testiRating').value, 10) || 5,
+          comment: document.getElementById('testiComment').value.trim()
+        });
+        saveDB();
+        document.getElementById('testimonialForm').reset();
+        renderTestimonialsUI();
+        showToast('Testimoni berhasil ditambahkan!');
+      });
+
+      // Pengaturan Logo & Foto Profil
+      const setLogoFile = document.getElementById('setLogoFile');
+      if (setLogoFile) {
+        setLogoFile.addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          dbState.settings.logoUrl = await compressImageFile(file, 500, 0.92);
+          renderSettingsUI();
+          if (window.lucide) lucide.createIcons();
+        });
+      }
+
+      const setAboutPhotoFile = document.getElementById('setAboutPhotoFile');
+      if (setAboutPhotoFile) {
+        setAboutPhotoFile.addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          dbState.settings.aboutPhotoUrl = await compressImageFile(file, 900, 0.85);
+          renderSettingsUI();
+        });
+      }
+
+      bindSubmit('settingsForm', (e) => {
+        e.preventDefault();
+        Object.assign(dbState.settings, {
+          brandName: document.getElementById('setBrandName').value.trim(),
+          tagline: document.getElementById('setTagline').value.trim(),
+          heroBadge: document.getElementById('setHeroBadge').value.trim(),
+          heroTitle: document.getElementById('setHeroTitle').value.trim(),
+          heroSubtitle: document.getElementById('setHeroSubtitle').value.trim(),
+          heroPrimaryBtn: document.getElementById('setHeroPrimaryBtn').value.trim(),
+          heroSecondaryBtn: document.getElementById('setHeroSecondaryBtn').value.trim(),
+          stat1Val: document.getElementById('setStat1Val').value.trim(),
+          stat1Lbl: document.getElementById('setStat1Lbl').value.trim(),
+          stat2Val: document.getElementById('setStat2Val').value.trim(),
+          stat2Lbl: document.getElementById('setStat2Lbl').value.trim(),
+          stat3Val: document.getElementById('setStat3Val').value.trim(),
+          stat3Lbl: document.getElementById('setStat3Lbl').value.trim(),
+          aboutText: document.getElementById('setAboutText').value.trim(),
+          whatsapp: document.getElementById('setWhatsapp').value.trim(),
+          address: document.getElementById('setAddress').value.trim(),
+          hours: document.getElementById('setHours').value.trim(),
+          mapEmbed: document.getElementById('setMapEmbed').value.trim()
+        });
+        saveDB();
+        renderAllUI();
+        showToast('Seluruh pengaturan beranda & profil berhasil diperbarui!');
+      });
+
+      // Import JSON
+      const importInput = document.getElementById('importJsonInput');
+      if (importInput) {
+        importInput.addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              dbState = { ...getDefaultDatabase(), ...parsed };
+              saveDB();
+              renderAllUI();
+              showToast('Restore data berhasil!');
+            } catch (err) {
+              showToast('Format file JSON tidak valid.', 'error');
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
+    }
+
+    function renderAllUI() {
+      renderSettingsUI();
+      renderBannersUI();
+      renderServicesUI();
+      renderMechanicsUI();
+      renderGalleryUI();
+      renderPaymentsUI();
+      renderTestimonialsUI();
+      renderConsultationsUI();
+      renderAdminSpkUI();
+      renderNotificationsUI();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
+      applyThemeMode(savedTheme);
+      loadDB();
+      setText('currentYear', String(new Date().getFullYear()));
+      const dateInput = document.getElementById('spkBookingDate');
+      if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().slice(0, 10);
+      }
+      initEventListeners();
+      renderAllUI();
+      startBannerAutoSlider();
+    });
+  </script>
+</body>
+</html>
